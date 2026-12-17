@@ -36,7 +36,7 @@
 
 \begin{abstract}
 For every bounded planar convex domain of area $A$ and perimeter $P$, the number of Neumann eigenvalues strictly below $\lambda>0$ exceeds $A\lambda/(4\pi)$ by at least
-$\max\{10^{-36},10^{-40}P\sqrt\lambda\}$. When $P\sqrt\lambda\ge 50\,000$ the surplus is at least $P\sqrt\lambda/10\,000$, with no lower bound on the inradius. We obtain a trace estimate from the one-sided phase method of Tang and Wang. At large scaled perimeter we test the boundary transport by waves reflected across supporting lines. On the intervening bounded range we continue the direction of a plane wave to a complex strip and bound its growth by convex slice estimates. We also determine the optimal leading coefficient in a thin regime. It is $1/(2\pi)-1/8$, strictly smaller than the Weyl boundary coefficient.
+$\max\{10^{-36},10^{-40}P\sqrt\lambda\}$. When $P\sqrt\lambda\ge 50\,000$ the surplus is at least $P\sqrt\lambda/10\,000$, with no lower bound on the inradius. We give a direct proof of the one-sided phase estimate of Tang and Wang on convex domains. At large scaled perimeter we test their boundary transport by waves reflected across supporting lines. On the intervening bounded range we continue the direction of a plane wave to a complex strip and bound its growth by convex slice estimates. We also determine the optimal leading coefficient in a thin regime. It is $1/(2\pi)-1/8$, strictly smaller than the Weyl boundary coefficient.
 \end{abstract}
 
 \section{The perimeter surplus}\label{sec:intro}
@@ -122,16 +122,76 @@ In this case $\NN(\lambda)>k$ for every $\lambda>U_a(k)$. By $4\pi A\le P^2$ (pr
 The cap cannot simply be removed. For any fixed $C>0$ and any fixed positive index, take rectangles of area one and unbounded perimeter. Then $4\pi k/A-CP\sqrt k/A^{3/2}$ becomes negative. By contrast, the quadratic bound in \eqref{eq:eigen} stays positive for every rectangle.
 
 \subsection{Relation to earlier work}
-Pólya's discussion of eigenvalue inequalities in \cite{P54} and his tiling argument in \cite{P61} are the classical starting points. Kröger's plane-wave estimates \cite{Kroger} give sharp semiclassical bounds for sums of Neumann eigenvalues. For convex domains Frank and Larson \cite{FL} extend semiclassical Riesz mean inequalities to exponents below one; see also their two-term estimates \cite{FLtwo}. A bound on a positive-order mean cannot simply be differentiated to give a pointwise bound on the unsmoothed count.
+In the 1954 problem of Pólya \cite[Ch.~XIII, Example~18, pp.~51--53]{P54} the zero mode has index one. The Neumann conjecture on p.~52 thus reads $A\mu_{n-1}<4\pi n$ in our notation, not $A\mu_n<4\pi n$. His later tiling proof \cite{P61} imposed an extra regularity condition on the tiling in the Neumann case; Kellner \cite{Kellner} removed it.
 
-Filonov \cite{Filonov} obtained a lower bound proportional to $A\lambda$ for all planar convex domains. Filonov, Levitin, Polterovich and Sher proved the Neumann inequality for the disk in \cite{FLPS} and treated higher-dimensional Neumann balls in \cite{FLPSnew}; see also the independent work of Li \cite{Li}. He, Jiang, Lin and Wang \cite{HJLW} formulated the enhanced Neumann Pólya inequality with a maximum of a positive constant and a boundary-order term. Formula~\eqref{eq:main} gives explicit choices for both terms simultaneously over the planar convex class.
+Kröger's plane-wave estimate \cite{Kroger} gives $\sum_{j=0}^{k-1}\mu_j\le 2\pi k^2/A$ in the plane. For bounded open convex sets, Frank and Larson \cite[Theorem~1.2 and Remark~1.3(a)]{FL} obtain the sharp Neumann semiclassical lower bound for Riesz means of all orders $\sigma\ge\sigma_d$ for some $0<\sigma_d<1$. In dimension two this is
+\[
+ \sum_j(\lambda-\mu_j)_+^\sigma\ge\frac{A\lambda^{1+\sigma}}{4\pi(1+\sigma)} .
+\]
+Their two-term asymptotics on bounded Lipschitz domains \cite[Theorem~1.1]{FLtwo} hold for every positive order. Neither subtracting upper bounds for sums nor differentiating a positive-order inequality gives the pointwise count. At order zero, write $\rho=\sqrt\lambda\,r(\Omega)$ for the scaled inradius. In the plane \cite[Theorem~5.2]{FL} gives $|\delta_\Omega(\lambda)|\le Cs(1+\log\rho)$ for $\rho\ge1$, without a sign. When $A\lambda\to\infty$ and $\rho$ stays bounded above and away from zero, \cite[Theorem~1.8]{FL} describes limits of the normalized count by transverse means of order $1/2$. Theorem~\ref{thm:thin} gives a finite error in terms of $D,H$ without a convergence hypothesis.
 
-Most directly, Tang and Wang \cite[Theorem~1.1]{TW} proved strict Neumann Pólya for every bounded simply connected planar Lipschitz domain, thus in particular for every planar convex domain. They also obtained the positive remainder $4\pi k-A\mu_k\ge2\|I-V_{\sqrt{\mu_k}}\|>0$ in the notation of Section~\ref{sec:phase}. The weighted boundary shift, its plane-wave realization, the area phase and the one-sided counting method used here are due to them. Our aim is a uniform quantitative estimate. We complete the initial data by a holomorphic function and a scalar and obtain a bound involving the trace norm. Unlike the operator norm of a difference of unitaries, the sum of the phase displacements can grow with $s$.
+For bounded planar convex domains Filonov \cite[Theorem~1.1]{Filonov} improved the general lower bound $A\lambda/(8\pi)$ to $A\lambda/(2\sqrt3\,j_{0,1}^2)$, where $j_{0,1}$ is the first positive zero of $J_0$; take left limits in his inclusive count. Filonov, Levitin, Polterovich and Sher proved Neumann Pólya for disks and circular sectors \cite[Corollary~1.6 and Theorem~1.12]{FLPS} and for balls in $d\ge3$ \cite[Theorem~1.1]{FLPSnew}. Li \cite[Theorem~1.1]{Li} gives an independent proof for balls in $d\ge2$; see \cite[Remark~1.2]{FLPSnew}.
 
-Our separate preprint \cite{WP} treats a uniform boundary surplus on convex bodies in dimensions $d\ge2$ in the limit $\sqrt\lambda\,r(\Omega)\to\infty$, where $r$ is the inradius, and also discusses strict planar inequalities. In \eqref{eq:rectangle}, $\sqrt\lambda\,r(\Omega)=\pi/2$ for $L\ge\pi$, although $s\to\infty$. Here neither the threshold nor the coefficient involves $r$. No result from a preprint is used in the proof.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.33\linewidth}p{.35\linewidth}@{}}
+\toprule
+Source & Earlier result & Contribution here \\
+\midrule
+\raggedright He, Jiang, Lin and Wang \cite{HJLW} &
+\raggedright Enhanced inequality (Definition ENP) and row bound (Lemma~2.6) &
+\raggedright One pair of constants in \eqref{eq:main} for all planar convex domains \tabularnewline
+\addlinespace
+\raggedright Liu and Zhang \cite{LZ} &
+\raggedright Mixed rectangles and networks (Lemma~4.1, Theorem~5.1) &
+\raggedright Variable convex slices with the explicit loss in \eqref{eq:thin} \tabularnewline
+\addlinespace
+\raggedright Tang and Wang \cite{TW} &
+\raggedright Strict inequality and phase count (Theorem~1.1, Proposition~2.1) &
+\raggedright Direct completion on convex domains and geometric estimates of the phase displacement \tabularnewline
+\addlinespace
+\raggedright Wu and Peng \cite{WP} &
+\raggedright Large-inradius surplus and planar strictness (Theorems~1.1 and~1.2) &
+\raggedright Explicit perimeter thresholds and an effective bound at every frequency \tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Enhanced bounds and thin domains.}
+In the plane \cite[Definition ENP, p.~2]{HJLW} asks for $\delta_\Omega(\lambda)\ge\max\{C_1(\Omega)\sqrt\lambda,C_2(\Omega)\}$ with positive domain-dependent constants. Propositions~1.4 and~1.6 there give explicit bounds for strip tiles and the disk. For sides $L,\pi$ the strip bound already gives $(1/\pi-1/4)L$ at unit frequency. The row estimate \eqref{eq:row} is the endpoint of their Lemma~2.6 (orders at least $1/2$).
+
+Liu and Zhang \cite[Lemmas~3.1 and~4.1, (4.3)]{LZ} use it on a rectangle of length $l$ and width $w$ with Dirichlet ends and Neumann longitudinal sides. At energy $\pi^2 t^2$ their strict count minus the area term is at least $((1-\pi/4)l-w)t-1$. For admissible assemblies with $M$ strips, summation and junction estimates give a surplus at least $B_\varepsilon t-M$, with the geometric coefficient of \cite[(5.4), (5.7)]{LZ}. For $B_\varepsilon>M\sqrt{\pi A}/2$ their Corollary~5.5 gives an enhanced bound. Their Theorem~1.1 treats sufficiently thin neighborhoods of each fixed finite connected embedded polygonal graph. Here the row gain survives a change of width and slope: the loss $\tfrac32\sqrt{DH^3}+2$ is $o(s)$ for $H^3=o(D)$ and $s\to\infty$.
+
+\paragraph{Phase counting.}
+Tang and Wang \cite[Theorem~1.1]{TW} prove strict Neumann Pólya for every bounded simply connected planar Lipschitz domain. The weighted shift, plane-wave jets, area law and one-sided phase count are due to them. In their notation $E=\kappa^2$ and $U_E=V_\kappa^*$. For smooth Jordan domains their proof \cite[Proposition~2.1, pp.~3--6, and p.~40]{TW} gives, off resonance,
+\[
+ \NN(E)\ge M(E)=\frac{AE/2-\Phi_-(E)}{2\pi},\qquad
+ -\Phi_-(E)=\sum\phi\ge\|I-V_\kappa\|_1 .
+\]
+Thus both \eqref{eq:phase-sum} and the trace-norm bound are already present; their (2.1) includes the strict endpoint by a left limit. Their Lipschitz approximation retains the operator-norm estimate \cite[(9.5), p.~42]{TW}
+\[
+ 4\pi k-A\mu_k\ge2\|I-V_{\sqrt{\mu_k}}\|>0\qquad(k\ge1).
+\]
+The displayed remainder is at most $4$. In fact their smooth-domain bound also implies $4\pi k-A\mu_k\ge2\|I-V_{\sqrt{\mu_k}}\|_1$ in the limit: each finite sum of singular values is continuous under operator-norm convergence. The trace norm can grow with $s$; the issue here is to bound it from below in geometric terms. Section~\ref{sec:phase} works directly on the given convex domain: instead of the boundary Fredholm and Cayley reduction of \cite[Sections~5--8]{TW}, we use a mean-zero holomorphic $H^1$ function and a scalar, and control the whole short arc by \eqref{eq:coercive}.
+
+\paragraph{Uniformity and the inradius.}
+Our companion paper \cite[Theorem~1.1]{WP} treats convex bodies in all $d\ge2$ by averaging reflected waves with direction labels. Its planar specialization gives
+\[
+ \left|\delta_\Omega(\lambda)-\frac{s}{4\pi}\right|
+ \le\left(\frac1{8\pi}+o(1)\right)s\qquad(\rho\to\infty)
+\]
+uniformly, and likewise for the inclusive count. This is stronger in that limit, but $\rho=\pi/2$ in \eqref{eq:rectangle} for $L\ge\pi$. Theorem~1.2 and Section~6 of \cite{WP} also give planar strictness: the argument leading to (43) there uses the negative phase sum on analytic approximants and passes an operator-norm bound to the limit.
+
+The distinction is quantitative. In scaled coordinates $H\le6\rho$: a triangle on the diameter with altitude at least $H/2$ has perimeter at most $3D$ and inradius at least $H/6$. Thus for $\rho\le R$, \eqref{eq:thin} and $2D\le s$ give
+\[
+ \delta_\Omega(\lambda)/s\ge\cstrip-\tfrac32\sqrt{108R^3/s}-2/s .
+\]
+Combining this with the large-inradius result would already give a positive coefficient for sufficiently large $s$, without an explicit threshold. On a bounded range of $s$, strictness also gives a nonexplicit positive lower bound by compactness: translate the scaled closures into a fixed disk and take a Hausdorff limit along a subsequence. If its area vanishes the constant mode suffices. Otherwise area is continuous and the strict count is lower semicontinuous, since a finite-dimensional smooth trial space with quotients strictly below one on the limit retains this property by convergence of its mass and energy matrices. Such spaces suffice by density (Appendix~\ref{app:analysis}). Neither argument gives the constants in \eqref{eq:main}--\eqref{eq:large}.
+
+All proofs here are self-contained. We assume no external unrefereed theorem or numerical certificate as a black-box premise; in particular we prove the phase and row estimates used below.
 
 \subsection{Structure of the proof}
-First we control the total displacement of a unitary transport once around the boundary by the surplus. The essential point is to bound a whole arc of phases near the accumulation point, including at a multiple Neumann eigenvalue (Section~\ref{sec:phase}). We then dilate by $\sqrt\lambda$, which reduces the problem to frequency one and changes $P$ to $s$. Longitudinal trial functions suffice for small mean width. Otherwise, at large perimeter we compare two reflected waves at the far end of a normal chord. The integrated error is bounded independently of the perimeter, and a commutator controls the number of times each direction is tested (Sections~\ref{sec:geometry}--\ref{sec:long}).
+After the phase estimate we dilate by $\sqrt\lambda$, which reduces the problem to frequency one and changes $P$ to $s$. Longitudinal trial functions suffice for small mean transverse slice length $A/D$. Otherwise, at large perimeter we compare two reflected waves at the far end of a normal chord. The integrated error is bounded independently of the perimeter, and a commutator controls the number of times each direction is tested (Sections~\ref{sec:geometry}--\ref{sec:long}).
 
 That error is too large on the intervening range. Here a small surplus would force a certain nonnegative quadratic form to have very small mean on real directions. At a complex direction, a geometric sequence gives a lower bound for the form in terms of the energy of a decaying wave. We relate the two by a strip mean-value inequality. Convexity controls the growth on the other edge of the strip, including the contribution of flat faces (Sections~\ref{sec:complex}--\ref{sec:strip}). The only numerical verifications needed are finite scalar inequalities. Their rational bounds are specified in the text and Appendix~\ref{app:checks}; no numerical spectrum is used.
 
@@ -426,14 +486,33 @@ At the other end of the chord the norm of their difference is
 For $h\ge1$, $d_*(h)\ge0.9$.
 \end{lemma}
 \begin{proof}
-Write $d_*^2=2(1-C_*(h))$ with $C_*$ the average of $\cos(2h\sin t)$ against $a(t)^2dt/(2\pi m)$. In $x=\sin t$ the density is $256x^8(1-x^2)^{7/2}/(2\pi m)$, unimodal with zero endpoints and maximum below $5$ at $x^2=8/15$. Integration by parts gives $|C_*|\le5/h$, sufficient for $h\ge20$.
+Let $X=\sin t$ under the probability measure $a(t)^2dt/(2\pi m)$, so that $d_*^2=2(1-C(h))$ for $C(h)=\mathbb E\cos(2hX)$. The density $256x^8(1-x^2)^{7/2}/(2\pi m)$ is unimodal with zero endpoints and maximum below $7/2$ at $x^2=8/15$. Integration by parts gives $|C(h)|\le7/(2h)$, sufficient for $h\ge6$. Also, by integration by parts,
+\[
+ \mathbb E X^{2r}=\prod_{j=0}^{r-1}\frac{9+2j}{18+2j},\qquad
+ \mathbb E X^2=\tfrac12,\qquad \mathbb E X^4=\tfrac{11}{40} .
+\]
+For $1\le h\le\pi-1$, $2X\le2hX\le2\pi-2X$, so $C(h)\le C(1)\le11/60$ by the quartic Taylor upper bound for cosine.
 
-For $1\le h\le20$ use the upper Taylor polynomial
-\begin{equation}\label{eq:chordpoly}
- C_*(h)\le\sum_{r=0}^{80}\frac{(-4h^2)^r}{(2r)!}
-             \prod_{j=0}^{r-1}\frac{9+2j}{18+2j} .
-\end{equation}
-The bound follows by successively integrating $1-\cos x\ge0$ twice, alternating upper and lower bounds. The product is the $2r$th moment, by integration by parts. At $h=j/500$, $500\le j\le10\,000$, the largest value of the polynomial occurs at $j=2166$ and is less than $593/1000$. Appendix~\ref{app:checks} gives the integer recurrence for this finite comparison. Since $|C_*'|\le2$, the nearest grid point gives $C_*\le595/1000$ throughout.
+For the middle interval put $c=1/\sqrt{10}$ and $h_0=13/3$. Since $\operatorname{Var}(X^2)=1/40$, Cauchy--Schwarz gives
+\[
+ C''+2C=-4\mathbb E[(X^2-1/2)\cos(2hX)]\le 2c .
+\]
+At $h_0$ the Taylor terms are $a_0=1$ and
+\[
+ a_{r+1}=\frac{-676(9+2r)a_r}{9(2r+1)(2r+2)(18+2r)} .
+\]
+Summing $a_r$ and $6ra_r/13$ through $r=20$, with respective errors at most $2^j(26/3)^{41-j}/(41-j)!<10^{-8}$ for $j=0,1$, gives
+\[
+ 0.590<C(h_0)<0.591,\qquad -0.0028<C'(h_0)<-0.0024 .
+\]
+For $|h-h_0|\le\pi/\sqrt2$ the sine kernel in variation of constants is nonnegative in either direction from $h_0$ (apply it to $C(h_0\pm u)-c$ for $u\ge0$). With $z=\sqrt2(h-h_0)$ this gives
+\[
+ \begin{aligned}
+ C(h)&\le c+(C(h_0)-c)\cos z+C'(h_0)\sin z/\sqrt2\\
+ &\le c+\sqrt{(0.591-c)^2+0.0028^2/2}<0.592 .
+ \end{aligned}
+\]
+The last comparison follows by squaring and using $c<0.317$. The comparison interval contains $[\pi-1,6]$. Thus $C(h)<0.595$ for all $h\ge1$, as required.
 \end{proof}
 
 \subsection{An integrated error independent of perimeter}
@@ -697,9 +776,11 @@ The arc has tangents in a cone of aperture $w<\pi$; projection on its central di
 \[
  l=m\cos(w/2)=\frac{1.1}{b\tan(w/2)} .
 \]
-Let $h$ be the distance from this chord to the parallel support on the arc side. Then $h\le(l/2)\tan(w/2)$. In fact a nonsupport chord separates the two arcs, so the extreme point on this side lies on the subarc. The two successive secants through it belong to the tangent cone by integration. The triangle angle at the extreme is therefore at least $\pi-w$. At distance $h>0$ the angle subtended by a segment of length $l$ is at most $2\arctan(l/(2h))$, its value on the perpendicular bisector (differentiate along the parallel line). For a support chord the chosen subarc lies on the face: the tangents spanning less than $\pi$ cannot traverse the complementary arc and return along the supporting line in the opposite direction. Then $h=0$.
+Every point of this subarc is within $(l/2)\tan(w/2)$ of the chord line. Indeed, for a point at distance $a>0$ the two successive directed secants belong to the tangent cone by integration. Thus the angle at the point is at least $\pi-w$, but at most $2\arctan(l/(2a))$, its value on the perpendicular bisector (differentiate along the parallel line).
 
-Measure height from this support. If $H_0$ is the width in the same orientation, the slice lengths dominate the tent through $(0,0),(h,l),(H_0,0)$, with the limiting meaning at $h=0$. This uses both triangles incident to the chord. For fixed $l,H_0$ its integral against $e^{-2by}$ decreases with $h$: the superlevel interval at fraction $v$ of the peak has fixed length $(1-v)H_0$ and left endpoint $vh$. At fixed $l,h$ increasing $H_0$ only enlarges the tent. Since $2bh\le1.1$ and $2bH_0\ge2bW_0>10.4$, integration of the two linear pieces gives
+Let $H_0$ be the width perpendicular to the chord. A nonsupport chord separates the two arcs, so the parallel support on the chosen side meets the subarc. Its distance $h$ from the chord satisfies $2bh\le1.1$. If the chord is supporting and the subarc is not contained in its face, the subarc contains every boundary point off the supporting line. Applying the same secant bound at the opposite support gives $2bH_0\le1.1$, contradicting $2bH_0\ge2bW_0>10.4$. Thus in the supporting case the subarc lies on the face and we take $h=0$.
+
+Measure height from this support. The two triangles incident to the chord show that slice lengths dominate the tent through $(0,0),(h,l),(H_0,0)$, interpreted as $l(1-y/H_0)$ when $h=0$. For fixed $l,H_0$ its integral against $e^{-2by}$ decreases with $h$: the superlevel interval at fraction $v$ of the peak has fixed length $(1-v)H_0$ and left endpoint $vh$. At fixed $l,h$ increasing $H_0$ only enlarges the tent. Since $2bh\le1.1$ and $2bH_0\ge2bW_0>10.4$, integration of the two linear pieces gives
 \[
  Q\ge bl\left(\frac{1-e^{-1.1}}{1.1}
         -\frac{e^{-1.1}-e^{-10.4}}{10.4-1.1}\right)
@@ -860,7 +941,7 @@ For the last comparison an upper bound for $e^x$ at $x=60,68$ is $\sum_{j=0}^{20
 
 \section{The optimal coefficient for thin domains}\label{sec:thin}
 
-Put $\gamma=1/\pi-1/4=2\cstrip$. We first prove the row estimate of He, Jiang, Lin and Wang \cite[Lemma~2.6, exponent $1/2$]{HJLW}; compare the mixed rectangle estimate of Liu and Zhang \cite[Lemma~3.1 and (4.3)]{LZ}. We include an order-statistic proof to make the argument independent of these results.
+Put $\gamma=1/\pi-1/4=2\cstrip$. We give an order-statistic proof of the row estimate of He, Jiang, Lin and Wang \cite[Lemma~2.6, exponent $1/2$]{HJLW}; see also Liu and Zhang \cite[Lemmas~3.1 and~4.1]{LZ}.
 
 \begin{lemma}\label{lem:row}
 For $t>0$ and $F_0(x)=\sqrt{1-x^2}$ on $[0,1]$,
@@ -884,7 +965,7 @@ Use the diameter coordinates of Section~\ref{sec:geometry}. If $H\le\pi$, Lemma~
 
 On an interval $I$ with maximum width $M\le\pi$, Lemma~\ref{lem:sines} meets the target up to one. On the two end intervals the same lemma meets it up to $1+lH/(4\pi)$ each. On any remaining interior interval $I=[r,r+l]$ set
 \[
- m=\min_I w>0,\qquad \Delta=M-m,\qquad Q_I=\max(\|f'\|_{L^\infty(I)},\|g'\|_{L^\infty(I)}) .
+ m=\min_I w>0,\quad \Delta_I=M-m,\quad Q_I=\max(\|f'\|_{L^\infty(I)},\|g'\|_{L^\infty(I)}) .
 \]
 Map $(0,l)\times(0,m)$ onto the slice by $x=r+u$, $y=f(x)+v w(x)/m$. The derivative is lower triangular with diagonal $1,w/m$ and lower left entry $(1-v/m)f'+(v/m)g'$. Its inverse has norm at most $1+Q_I$, and the Jacobian is in $[1,M/m]$. Thus pulling a function to the slice increases its quotient by at most $(1+Q_I)^2 M/m$. Use all products of longitudinal sine and transverse cosine modes with squared frequency strictly below
 \[
@@ -894,24 +975,24 @@ Orthogonality both for the functions and for the energy gives the strict bound o
 \[
  \frac{lm\rho^2}{4\pi}+\gamma l\rho-(1+H/\pi) .
 \]
-Indeed the longitudinal cutoff in row $j$ is $(l\rho/\pi)F_0(j/t)$. Since $M-m\rho^2\le2(\Delta+H Q_I)$ and $1-\rho\le\Delta/\pi+Q_I$ for $M>\pi$, the loss beyond rounding is at most
+Indeed the longitudinal cutoff in row $j$ is $(l\rho/\pi)F_0(j/t)$. Since $M-m\rho^2\le2(\Delta_I+H Q_I)$ and $1-\rho\le\Delta_I/\pi+Q_I$ for $M>\pi$, the loss beyond rounding is at most
 \[
- l\big[(\Delta+H Q_I)/(2\pi)+\gamma(\Delta/\pi+Q_I)\big] .
+ l\big[(\Delta_I+H Q_I)/(2\pi)+\gamma(\Delta_I/\pi+Q_I)\big] .
 \]
 
-The total variation of the two graphs gives $\sum_I\Delta\le2H$. Also $\sum_I Q_I\le2H/l$ over interior intervals. To see the latter, for a nondecreasing derivative charge its positive supremum on $I$ to the integral of its positive part on the next interval divided by $l$. Charge the magnitude of its negative infimum to the negative part on the previous interval in the same way. For a nonincreasing derivative reverse the neighbors. Each sign on each neighbor is used at most once for each graph. This proves the sum bound without doubling the variation.
+The total variation of the two graphs gives $\sum_I\Delta_I\le2H$. Also $\sum_I Q_I\le2H/l$ over interior intervals. To see the latter, for a nondecreasing derivative charge its positive supremum on $I$ to the integral of its positive part on the next interval divided by $l$. Charge the magnitude of its negative infimum to the negative part on the previous interval in the same way. For a nonincreasing derivative reverse the neighbors. Each sign on each neighbor is used at most once for each graph. This proves the sum bound without doubling the variation.
 
-Replacing $\gamma D$ by $\gamma P/2$ costs at most $\gamma H$. The total loss is thus at most
+In particular $l\sum_I Q_I\le2H$, whereas $l\sum_I\Delta_I\le2lH$. After adding the row roundings, the two end losses beyond rounding and the cost $\gamma H$ of replacing $\gamma D$ by $\gamma P/2$, the total loss is at most
 \[
  n(1+H/\pi)+\frac{lH}{2\pi}
- +l\left[\frac{2H+2H^2}{2\pi}+\gamma(2H/\pi+2H)\right]+\gamma H .
+ +\frac{2lH+2H^2}{2\pi}+\gamma\left(\frac{2lH}{\pi}+3H\right).
 \]
-Using $D\ge H>\pi$, $l\le\sqrt{D/H}$ and $n\le\sqrt{DH}+1$, its ratio to $\sqrt{DH^3}$ is bounded by
+Put $q=\sqrt{D/H}\ge1$. Then $l\le q$ and $n\le\sqrt{DH}+1=qH+1$; no lower bound on $l$ is needed. Divide by $\sqrt{DH^3}=qH^2$. The first term gives at most $(1+1/(qH))(1/H+1/\pi)$; in the others use $lH\le qH$ and $H^2\le qH^2$. Since $H>\pi$, the ratio is bounded by
 \[
  (1+1/\pi)\frac2\pi+\frac1{2\pi^2}+\frac{2/\pi+2}{2\pi}
-       +\gamma\left(\frac2{\pi^2}+\frac3\pi\right)<\frac32 .
+       +\gamma\left(\frac2{\pi^2}+\frac3\pi\right)<\frac{139}{100}<\frac32 .
 \]
-This proves \eqref{eq:thin}. If $H^3=o(D)$ and $P\to\infty$ in scaled units, the loss is $o(P)$ by \eqref{eq:diam}. Equality in the limit follows from \eqref{eq:rectangle}.
+The strict numerical bound follows by replacing $\pi$ by $3.14159$ throughout, including in $\gamma$. This proves \eqref{eq:thin}. If $H^3=o(D)$ and $P\to\infty$ in scaled units, the loss is $o(P)$ by \eqref{eq:diam}. Equality in the limit follows from \eqref{eq:rectangle}.
 \end{proof}
 
 \appendix
@@ -963,22 +1044,64 @@ by integration by parts, and restriction to the indicated half circle supplies a
 \]
 with $B=2.60,1.47,3.73$ for $p',q,q'$ respectively and out-of-range binomials zero. These are exactly the Bernstein coefficients, by inserting $(x+1-x)^{N-a-b}$. The basis is nonnegative with sum one. For $p$ use $|\sin(2\theta)|\le1$ directly.
 
-\paragraph{Normal chord polynomial.}
-For \eqref{eq:chordpoly} form $b_0=1$ and, for $0\le r<80$,
+\paragraph{A second check of the normal chord bound.}
+Independently of the differential inequality in Lemma~\ref{lem:signal}, the degree-$160$ cosine polynomial bounds $C(h)$ above by successive double integration of $1-\cos x\ge0$. Using the moments in that proof, its value at $h=j/500$ is $\sum_{r=0}^{80} b_r j^{2r}$, where $b_0=1$ and, for $0\le r<80$,
 \[
  b_{r+1}=\frac{-4(9+2r)b_r}{500^2(2r+1)(2r+2)(18+2r)} .
 \]
-Take $d$ the least common multiple of the denominators. For each integer $500\le j\le10\,000$ set $a=0$ and for $r=80,79,\ldots,0$ replace $a\leftarrow j^2a+db_r$. The maximum final integer satisfies $1000\max a<593d$. The derivative estimate in Lemma~\ref{lem:signal} supplies the bound between these points.
+Take $d$ the least common multiple of the denominators. For each integer $500\le j\le10\,000$ set $a=0$ and for $r=80,79,\ldots,0$ replace $a\leftarrow j^2a+db_r$. The maximum occurs at $j=2166$ and satisfies $1000\max a<593d$. Since $|C'|\le2$, the nearest grid point gives $C\le0.595$ on $[1,20]$; integration by parts covers the tail.
+
+\paragraph{A second check of the strip exponent.}
+Here is an alternative to the $1750$ cells. It uses only $J(y)\le0.156t e^{-\pi y/T}$ from \eqref{eq:J} and avoids \eqref{eq:M1}. Write
+\[
+ L=2500,\quad C_b=b^2Q=\frac{4.2p}{\pi(p+b)},\quad
+ d_b=\sqrt{b^4+(C_b/0.627)^2},\quad \alpha\ge B_1/b .
+\]
+We may take $\alpha=1.513,1.53,1.75$ up to $b=0.2,0.3,1$, respectively, by the formula for $B_1/b$. For $b\le0.135$, \eqref{eq:diamJ} gives $E\le6\alpha\cdot0.156Lb^2<65$. For $b\ge0.135$ we have $C_b<1.19$. If $bW_0\le5.2$, \eqref{eq:narrow} gives $E\le6\alpha\cdot0.156\cdot5.26\cdot1.19/b$, below $66$ up to $0.2$ and below $52$ thereafter.
+
+Suppose $bW_0>5.2$. If $d_b\le B$, then \eqref{eq:packing} and $T\le1.5b$ give
+\[
+ m\le m_0=1.1B/b^3,\qquad R\le e^{-d},\qquad d=2.094b/B,
+\]
+since $w/2\ge\sin(w/2)=b^2/d_b$ and $2.094<2\pi/3$. On each interval $[a,u]$ below check $u^4+(C_a/0.627)^2<B^2$, using that $C_b$ decreases:
+\[
+\begin{array}{c|ccccc}
+ [a,u]&[0.135,0.16]&[0.16,0.18]&[0.18,0.2]&[0.2,0.3]&[0.3,1]\\
+ B&1.881&1.842&1.812&1.79&1.94
+\end{array}
+\]
+On the last two intervals the geometric series in \eqref{eq:M2} with just the linear bound on $J$ gives $E\le6\alpha\cdot0.156\cdot1.1B/[b(1-e^{-d})]$. At the left endpoints this decreasing bound is below $68$ and $43$, respectively.
+
+On the first three intervals use instead, almost everywhere,
+\[
+ M(y)\le\min\{L,m_0\lceil2y/w\rceil\}+\tfrac L2(y^2+y^4).
+\]
+Indeed, for $0<y\le1$ projection gives $M(y)\le L/\cos y\le L(1+y^2/2+y^4/2)$, and for $y\ge1$ the same polynomial dominates $2L\lceil y/\pi\rceil$. Combine with the packing bound. In \eqref{eq:support} the contribution of $(L/2)y^j$, after integration against $k$, is
+\[
+ \frac{L j!\,T^{j+1}}{2\pi^{j+2}}
+ \sum_{n\ge1}\frac{\sin(n\pi/3)}{n^{j+2}}
+ \le \frac{L j!\,T^{j+1}\sqrt3}{4\pi^{j+2}}(1+2^{-j-2}),
+\]
+by the same pairing as in \eqref{eq:J}. For $j=2,4$ these bounds sum to less than $80t^3+210t^5$.
+
+The capped steps contribute at most $0.156t m_0(1-e^{-X})/(1-e^{-d})$, where $X=dL/m_0$. In fact the geometric sum with the last step taken fractionally interpolates the concave function $(1-e^{-dz})/(1-e^{-d})$ at $z=L/m_0$ between consecutive integers. Also $(1-e^{-X})/\sqrt X<0.639$: the positive maximizer solves $e^X=1+2X$ and exceeds $5/4$ since $e^{5/4}<7/2$. There the value is $2\sqrt X/(1+2X)$, decreasing for $X>1/2$. Thus
+\[
+ E\le6\alpha\left(0.156\cdot0.639 B\sqrt{\frac{1.1L}{2.094}}
+          \frac{d}{1-e^{-d}}+80b^4+210b^6\right).
+\]
+For fixed $B,\alpha$ this increases with $b$. Substitution of the three right endpoints gives bounds below $67.9$ in all three cases. This proves \eqref{eq:E} without locating a maximizing cell.
 
 \paragraph{Verification files.}
-The calculations above and in Section~\ref{sec:grid} involve only integers and rational numbers. The following independent programs in \texttt{verify/} require only the Python standard library, with assertions enabled.
+The finite comparisons use only integers and rational numbers. The four standalone programs in \texttt{verify/} require only the Python standard library, with assertions enabled. They check finite steps, not the analytic reductions.
 \begin{itemize}
-\item \texttt{verify\_exact.py} checks the trigonometric and chord bounds, the geometric inequalities in both perimeter ranges, and the slicing and inversion constants. It also includes supplementary special-case checks and low-order trace identities.
-\item \texttt{verify\_identities.py} checks the reflected sequence, its forcing and norms, the end test, both tent integrals and the quadratic inversion by rational polynomial arithmetic.
-\item \texttt{verify\_window.py} checks the strip constants, the integrated kernel, the $1750$ closed cells of \eqref{eq:cell} and the final strict comparison.
-\item \texttt{certify\_polygon.py} provides supplementary examples of individual lower bounds on $\|I-V_\kappa\|$. They are not used to infer a uniform estimate.
+\item \texttt{verify\_exact.py} checks the trigonometric data, the single-point signal estimate, geometry, slicing and inversion constants. It also checks the alternative chord polynomial.
+\item \texttt{verify\_window.py} checks the strip constants, integrated kernel, closed cells of \eqref{eq:cell} and final comparison. It also checks the alternative five intervals above.
+\item \texttt{verify\_identities.py} cross-checks the reflected sequence, forcing, norms, end test, tent integrals, slicing sum and quadratic inversion by rational polynomial arithmetic.
 \end{itemize}
-For the last program, scale the polygon by $\kappa$ and divide its edges into steps of length at most one. In coordinates $q_0=\sqrt2 v_0$, $q_j=v_j$ for $j\ge1$, the squared norm is $|q_0|^2/2+\sum_{j\ge1}|q_j|^2$. The generator for a step $z$ is $-i(z q_{j+1}+\bar z q_{j-1})/2$, omitting negative indices and doubling row zero. Its norm in this metric is at most one by rotation. Start with one coordinate $j$ equal to one and allow the support to grow at every Taylor step of degree $m$. For $n$ steps, rounding both real components to the nearest multiple of $2^{-b}$ after each step gives total error at most
+Only one check of each scalar bound is needed. The exploratory calculations in \texttt{supplementary/} and the fourth program, \texttt{certify\_polygon.py}, play no role in the theorems.
+
+\paragraph{Supplementary polygon examples.}
+To bound $\|I-V_\kappa\|$ for an individual polygon, scale it by $\kappa$ and divide its edges into steps of length at most one. In coordinates $q_0=\sqrt2 v_0$, $q_j=v_j$ for $j\ge1$, the squared norm is $|q_0|^2/2+\sum_{j\ge1}|q_j|^2$. The generator for a step $z$ is $-i(z q_{j+1}+\bar z q_{j-1})/2$, omitting negative indices and doubling row zero. Its norm in this metric is at most one by rotation. Start with one coordinate $j$ equal to one and allow the support to grow at every Taylor step of degree $m$. For $n$ steps, rounding both real components to the nearest multiple of $2^{-b}$ after each step gives total error at most
 \[
  n\left(\frac{2}{(m+1)!}+(1+\lfloor\sqrt{j+1+nm}\rfloor)2^{-b}\right)
 \]
@@ -992,43 +1115,46 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 \raggedright
 
 \bibitem{Filonov}
-N. Filonov, On the Pólya conjecture for the Neumann problem in planar convex domains, \emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 537--544. \doi{10.1002/cpa.22231}.
+N. Filonov, On the Pólya conjecture for the Neumann problem in planar convex domains, \emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 537--544. \doi{10.1002/cpa.22231}. Theorem numbering as in \arxiv{2309.01432}.
 
 \bibitem{FLPS}
 N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, Pólya's conjecture for Euclidean balls, \emph{Invent. Math.} \textbf{234} (2023), 129--169. \doi{10.1007/s00222-023-01198-1}.
 
 \bibitem{FLPSnew}
-N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, Pólya's conjecture for higher-dimensional Neumann balls, preprint (2026), \arxiv{2607.29305}.
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, Pólya's conjecture for higher-dimensional Neumann balls, preprint, 23 September 2026, \arxiv{2607.29305}.
 
 \bibitem{FLtwo}
 R. L. Frank and S. Larson, Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains, \emph{Invent. Math.} \textbf{241} (2025), 999--1079. \doi{10.1007/s00222-025-01352-x}.
 
 \bibitem{FL}
-R. L. Frank and S. Larson, Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains, \emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822. \doi{10.1002/cpa.70019}.
+R. L. Frank and S. Larson, Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains, \emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822. \doi{10.1002/cpa.70019}. Theorem numbering as in \arxiv{2410.04769} (15 October 2025).
 
 \bibitem{HJLW}
-X. He, R. Jiang, F. Lin and Z. Wang, New qualitative and quantitative estimates for Neumann eigenvalues toward Pólya's conjecture, preprint (2026), \arxiv{2610.19455}.
+X. He, R. Jiang, F. Lin and Z. Wang, New qualitative and quantitative estimates for Neumann eigenvalues toward Pólya's conjecture, preprint, 14 October 2026, \arxiv{2610.19455}.
+
+\bibitem{Kellner}
+R. Kellner, On a theorem of Pólya, \emph{Amer. Math. Monthly} \textbf{73} (1966), 856--858. \doi{10.2307/2314181}.
 
 \bibitem{Kroger}
 P. Kröger, Upper bounds for the Neumann eigenvalues on a bounded domain in Euclidean space, \emph{J. Funct. Anal.} \textbf{106} (1992), 353--357. \doi{10.1016/0022-1236(92)90052-K}.
 
 \bibitem{Li}
-Y. Li, Pólya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint (2026), \arxiv{2607.25958}.
+Y. Li, Pólya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint, 5 August 2026, \arxiv{2607.25958}.
 
 \bibitem{LZ}
-K. Liu and L. Zhang, Pólya inequalities on thin planar networks, preprint (2026), \arxiv{2611.19186}.
+K. Liu and L. Zhang, Pólya inequalities on thin planar networks, preprint, 14 November 2026, \arxiv{2611.19186}.
 
 \bibitem{P54}
-G. Pólya, \emph{Mathematics and Plausible Reasoning}, Vols. I--II, Princeton University Press, Princeton, NJ, 1954.
+G. Pólya, \emph{Mathematics and Plausible Reasoning}, Vol.~II: \emph{Patterns of Plausible Inference}, Princeton University Press, Princeton, NJ, 1954, Ch.~XIII, Example~18, pp.~51--53 (pagination of the 1968 printing).
 
 \bibitem{P61}
 G. Pólya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433. \doi{10.1112/plms/s3-11.1.419}.
 
 \bibitem{TW}
-Q. Tang and Z. Wang, Strict Neumann Pólya inequality for simply connected planar Lipschitz domains, preprint (2026), \arxiv{2612.14211}.
+Q. Tang and Z. Wang, Strict Neumann Pólya inequality for simply connected planar Lipschitz domains, preprint, 9 December 2026, \arxiv{2612.14211}.
 
 \bibitem{WP}
-P. Wu and Q. Peng, A uniform boundary surplus for the Neumann counting function on convex bodies and strict Pólya inequalities, preprint, Zenodo (2026). Concept DOI: \href{https://doi.org/10.5281/zenodo.25329143}{10.5281/zenodo.25329143}.
+P. Wu and Q. Peng, A uniform boundary surplus for the Neumann counting function on convex bodies and strict Pólya inequalities, preprint, Zenodo, 18 December 2026. Concept DOI: \href{https://doi.org/10.5281/zenodo.25329143}{10.5281/zenodo.25329143}.
 
 \end{thebibliography}
 \end{document}

@@ -1,9 +1,9 @@
 {
-  "title": "An Explicit Perimeter Term in the Neumann Pólya Inequality for Planar Convex Domains",
+  "title": "An Explicit Perimeter Term in the Neumann P\u00f3lya Inequality for Planar Convex Domains",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-18",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -22,7 +22,7 @@
   "access_right": "open",
   "keywords": [
     "Neumann Laplacian",
-    "Pólya conjecture",
+    "P\u00f3lya conjecture",
     "planar convex domains",
     "perimeter surplus",
     "Weyl law",

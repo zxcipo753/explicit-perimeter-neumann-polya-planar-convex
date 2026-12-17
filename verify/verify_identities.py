@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Exact polynomial checks for the reflection and the Laplace transforms.
-Pure Python. Independent of the scalar interval verifier."""
+"""Rational consistency checks of the displayed algebra, not a spectral proof."""
 from fractions import Fraction as F
 
 if not __debug__:
@@ -9,7 +8,15 @@ if not __debug__:
 # Sparse multivariate Laurent polynomials, rational coefficients.
 class Poly(dict):
     def __init__(self, d):
-        super().__init__((k, F(v)) for k, v in d.items() if v)
+        super().__init__()
+        for powers, value in d.items():
+            if len(powers) != 8 or any(type(power) is not int for power in powers):
+                raise ValueError('Expected eight integer Laurent exponents')
+            if type(value) not in (int, str, F):
+                raise TypeError('Use an integer, rational string or Fraction')
+            coefficient = F(value)
+            if coefficient:
+                self[powers] = coefficient
 
     def __add__(self, other):
         out = dict(self)
@@ -37,6 +44,8 @@ class Poly(dict):
     __rmul__ = __mul__
 
     def __pow__(self, n):
+        if type(n) is not int:
+            raise TypeError('Laurent powers must be integers')
         if n < 0:
             assert len(self) == 1
             (k,v), = self.items()
@@ -93,7 +102,31 @@ def tents():
     right=primitive(L*h*H,-L*h,s)
     I=u*left(h)-left(0)+v*right(H)-u*right(h)
     assert not (2*b0**2*I-half*L*((H-h)*(1-u)-h*(u-v)))
-    print("PASS exact Laplace integrals of both tents, including energy prefactors")
+    face = primitive(L,-L*H**-1,s)
+    integral = v*face(H)-face(0)
+    assert not (2*b0**2*integral - L*(b0-half*(1-v)*H**-1))
+    print("PASS tent Laplace integrals, including supporting face and energy prefactors")
+
+def slicing():
+    length, height, inv_pi, gain, count = a, H, b0, w, L
+    variation = 2*height
+    slopes = 2*height*length**-1
+    rounding = count*(1+height*inv_pi)
+    ends = half*length*height*inv_pi
+    interior = length*(half*inv_pi*(variation+height*slopes)
+                       + gain*(variation*inv_pi+slopes))
+    total = rounding+ends+interior+gain*height
+    bound = (rounding+ends+half*inv_pi*(2*length*height+2*height**2)
+             + gain*(2*length*height*inv_pi+3*height))
+    assert total == bound
+    print('PASS exact thin-slice summation, including cancellation of the interval length')
+
+def commutator_sum():
+    size = a
+    linear = half*size*(size+1)
+    squares = F(1,6)*size*(size+1)*(2*size+1)
+    assert 3*(size**3-4*size*linear+4*squares) == size**3+2*size
+    print('PASS commutator sum of squared shifts for arbitrary block size')
 
 def quadratic():
     # j = A x^2/(4 pi) + c P x, x = sqrt(mu). With
@@ -106,4 +139,6 @@ def quadratic():
 if __name__=='__main__':
     wave()
     tents()
+    slicing()
+    commutator_sum()
     quadratic()

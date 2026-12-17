@@ -1,17 +1,25 @@
-"""Certified surplus for a specified convex rational polygon at rational frequency.
+"""Supplementary surplus examples for convex rational polygons at rational frequency.
 Standard library only. Coordinates and k can be integers, strings or Fractions.
 The shifted index zero is scaled by sqrt(2). No upper reflecting wall is used.
 """
 from fractions import Fraction as F
 from math import factorial, isqrt, gcd
 
+if not __debug__:
+    raise RuntimeError('Assertions required')
+
+def rational(value):
+    if type(value) not in (int, str, F):
+        raise TypeError('Use an integer, rational string or Fraction')
+    return F(value)
+
 def cross(x,y,z):
     return (y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0])
 
 def polygon_steps(vertices,k):
-    k=F(k)
+    k=rational(k)
     if k<=0:raise ValueError('Positive frequency required')
-    v=[(F(x)*k,F(y)*k) for x,y in vertices]
+    v=[(rational(x)*k,rational(y)*k) for x,y in vertices]
     if len(v)<3 or len(set(v))!=len(v):
         raise ValueError('Use distinct vertices in counterclockwise order')
     for x,y in zip(v,v[1:]+v[:1]):
@@ -21,6 +29,7 @@ def polygon_steps(vertices,k):
     for x,y in zip(v,v[1:]+v[:1]):
         a,b=y[0]-x[0],y[1]-x[1]
         count=(abs(a)+abs(b)).__ceil__()
+        assert count > 0 and a*a+b*b <= count**2
         d=a.denominator*b.denominator//gcd(a.denominator,b.denominator)
         for _ in range(count):
             yield int(a*d),int(b*d),2*d*count
@@ -51,6 +60,8 @@ def step(v,a,b,d,order):
 
 def displacement(vertices,k=1,mode=0,order=13,bits=62):
     """Lower bound for the operator norm of V-I."""
+    if any(type(value) is not int for value in (mode, order, bits)):
+        raise TypeError('Precision and initial index must be integers')
     if mode<0 or order<1 or bits<1:
         raise ValueError('Invalid precision or initial index')
     h=1<<bits
@@ -59,6 +70,7 @@ def displacement(vertices,k=1,mode=0,order=13,bits=62):
     for a,b,d in polygon_steps(vertices,k):
         n+=1
         v=step(v,a,b,d,order)
+        assert len(v) <= mode+1+n*order
     # Before the nth rounding, support has <=mode+1+n*order components.
     r=isqrt(mode+1+n*order)+1
     error=n*(F(2,factorial(order+1))+F(r,h))
@@ -74,12 +86,12 @@ def surplus(vertices,k=1,**kwargs):
     return displacement(vertices,k,**kwargs)*F(7,44)
 
 def demonstrate():
-    if not __debug__:raise RuntimeError('Assertions required')
     shapes=[[(0,0),(1,0),(1,1),(0,1)],[(0,0),(5,0),(1,2)],
             [(0,0),(2,-1),(4,1),(3,3),(-1,2)],
             [(0,0),(17,0),(20,1),(17,3),(0,3)],
             [(0,0),(1,0),(1,1),(0,1)]]
     freqs=[F('3.14159'),F('4.15'),F('2.3'),F('1.5'),F('19.5')]
+    assert len(shapes) == len(freqs) == 5
     for p,k in zip(shapes,freqs):
         value=displacement(p,k)
         fine=displacement(p,k,order=16,bits=75)
@@ -87,5 +99,5 @@ def demonstrate():
         # Output rational bounds rounded down, never nearest.
         print(len(p),'vertices, k =',k,'norm >=',F((10000*value).__floor__(),10000),
               'surplus >=',F((10000*value*F(7,44)).__floor__(),10000))
-    print('PASS exact integer propagation with two precision settings per polygon')
+    print('PASS supplementary polygon examples at two precision settings')
 if __name__=='__main__':demonstrate()

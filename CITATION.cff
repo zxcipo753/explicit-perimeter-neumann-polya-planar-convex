@@ -1,4 +1,4 @@
-cff-version: "1.2.0"
+cff-version: "1.1.0"
 message: "Please cite this preprint when using these results or verification scripts."
 type: software
 title: "An Explicit Perimeter Term in the Neumann Pólya Inequality for Planar Convex Domains"
@@ -14,7 +14,7 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: "qianpeng@student.unimelb.edu.au"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/zxcipo753/explicit-perimeter-neumann-polya-planar-convex"

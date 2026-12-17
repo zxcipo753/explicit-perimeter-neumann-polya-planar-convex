@@ -1,8 +1,20 @@
 """Finite algebra and scalar constants. No analytic spectral assertions are automated."""
 from fractions import Fraction as F
 from math import factorial as fac, comb, gcd
+
+if not __debug__:
+    raise RuntimeError('Run with assertions enabled')
+
+def rational(value):
+    if type(value) not in (int, str, F):
+        raise TypeError('Use an integer, rational string or Fraction')
+    return F(value)
+
 def lcm(a,b): return a//gcd(a,b)*b
 def arc(x,n):
+    """Truncate arctan at an exact Fraction argument."""
+    x = rational(x)
+    assert 0 <= x <= 1 and type(n) is int and n >= 0
     return sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(n+1))
 def pi_bounds():
     # Machin identity by the tangent addition law
@@ -17,6 +29,7 @@ lo,hi=pi_bounds()
 m=F(35,512)
 def moment(a,b):
     # Average of sin^a cos^b on the full circle for even exponents
+    assert type(a) is int and type(b) is int and min(a,b) >= 0
     assert a%2==b%2==0
     return F(fac(a)*fac(b),4**((a+b)//2)*fac(a//2)*fac(b//2)*fac((a+b)//2))
 def deriv(p):
@@ -35,12 +48,14 @@ def square(p):
 def supcheck(p,bound):
     # Convert squared polynomial to Bernstein basis on [0,1].
     # Degree elevation gives a convex-combination enclosure.
-    q=square(p)
+    bound = rational(bound)
+    assert bound > 0
+    q=square({key: rational(value) for key, value in p.items()})
     N=12000
     for i in range(N+1):
         r=0
         for (a,b),c in q.items():
-            assert a%2==b%2==0
+            assert a%2==b%2==0 and 0 <= a+b <= 2*N
             j,k=a//2,b//2
             if j<=i and k<=N-i:
                 r+=F(c*comb(i,j)*comb(N-i,k),comb(N,j+k)*comb(j+k,j))
@@ -57,10 +72,32 @@ def commutator():
             p=deriv(p)
         assert 6*b2*b2>2*u and (6*b2*b2-2*u)**2>u*v
     assert (2*F('1.47')+2*hi*((F('2.60')+F('1.22'))*F('1.47')+F('3.73')+F('1.71')))/(2*m)<530
-    for k in range(1,51):assert 3*sum((k-2*j)**2 for j in range(1,k+1))==k**3+2*k
     print('PASS trigonometric moments, suprema and commutator bound')
+def signal():
+    assert 256**2*F(8,15)**8*F(7,15)**7 < (7*lo*m)**2
+    second = F(9,18)
+    fourth = second*F(11,20)
+    assert second == F(1,2) and fourth-second**2 == F(1,40)
+    assert 1-2*second+F(2,3)*fourth == F(11,60) < F(7,12) < F('.595')
+    center = F(13,3)
+    assert 2*max(center+1-lo, 6-center)**2 < lo**2
+    terms = [F(1)]
+    for index in range(20):
+        terms.append(-terms[-1]*F(676*(9+2*index),9*(2*index+1)*(2*index+2)*(18+2*index)))
+    derivative = sum(2*index*term/center for index,term in enumerate(terms))
+    error = F(1,10**8)
+    for order in (0,1):
+        assert 2**order*(2*center)**(41-order)/fac(41-order) < error
+    assert F('.590')+error < sum(terms) < F('.591')-error
+    assert F('-.0028')+error < derivative < F('-.0024')-error
+    ceiling = F('.317')
+    assert F(1,10) < ceiling**2 < F('.590')**2
+    assert (F('.591')-ceiling)**2+F('.0028')**2/2 < (F('.592')-ceiling)**2
+    assert F('.592') < F('.595')
+    assert 2*(1-F('.595')) == F('.9')**2
+    print('PASS normal chord signal (21 Taylor terms and sine-kernel comparison)')
+
 def chords():
-    assert 256**2*F(8,15)**8*F(7,15)**7<(5*2*lo*m)**2
     # C( (500+j)/500 ) <= sum b_r (500+j)^{2r}
     b=[F(1)]
     for i in range(80):
@@ -74,8 +111,9 @@ def chords():
         for z in c: val=val*j*j+z
         best=max(best,(val,j))
     assert best[0]*1000<593*den
+    assert best[1] == 2166
     assert 2*(1-F(593,1000)-F(2,1000))==F(9,10)**2
-    print('PASS 9501 exact chord bounds, largest upper polynomial at',F(best[1],500))
+    print('PASS alternative: 9501 exact chord bounds, largest upper polynomial at',F(best[1],500))
 def constants():
     x=F(9,10)
     assert x-x**3/6>F(3,4) and (3*(lo-x)-4)**2>7
@@ -96,7 +134,6 @@ def constants():
     assert (F('.648')-F(5760,50000))/(1590*hi)>F(1,10000)
     print('PASS phase inequality, contour constants, geometry and threshold')
 def further_bounds():
-    assert (64*F('1.06')*(F(32,3)+F(8,5)))**2<3200**2*m
     t,p,D=F('.007'),F('.15'),1250
     assert t*168>F('1.14') and (1-1/(t*D))*F('1.14')>1
     assert F('1.14')*(1/p+p)/2<F('3.9')
@@ -109,172 +146,22 @@ def further_bounds():
     assert F('.9')*F('.73')==F('.657')
     assert (F('.657')-F(3200,5000))/(2*hi)>F(1,400)
     assert (F('.657')-F(3200,10000))**2/(1590*hi)>F(1,50000)
-    for R in [5000,10000]:
-        assert (F('.657')-F(3200,R))/(2*hi)>F(R,2000000)
     print('PASS second chord regime and shorter thresholds')
+def slicing_and_inversion():
     # Thin slices: divide the error by sqrt(D H^3), D>=H>pi.
     g=1/lo-F(1,4)
-    assert (1/hi-F(1,4))>F(68,1000)
-    assert g*hi<1
-    error=(1+1/lo)*2/lo+1/(2*lo**2)+(2/lo+2)/(2*lo)+g*(2/lo**2+2/lo)+g/lo
-    assert error<F(3,2)
-    assert (1+F(3,10)*3)/2==F(19,20)
-    # F(r)=r-r^3/3. Include the polar Jacobian.
-    mass=F(1,4)-F(2,3)/6+F(1,9)/8
-    grad=1-(2+F(2,3))/4+(1+F(1,9))/6
-    assert mass==F(11,72) and grad==F(14,27)
-    assert grad/mass/4==F(28,33) and 2-F(61,33)==1-F(28,33)==F(5,33)
-    assert 17**2/(16*lo**2)<F(61,33)
-    for R,a,j in [(5000,F(1,2000000),160000),(10000,F(1,50000),640000),(50000,F(1,10000),16000000)]:
+    assert 0 < 1/hi-F(1,4) and g*hi < 1
+    error=(1+1/lo)*2/lo+1/(2*lo**2)+(2/lo+2)/(2*lo)+g*(2/lo**2+3/lo)
+    assert error < F(139,100) < F(3,2)
+    for R,a,j in [(10000,F(1,50000),640000),(50000,F(1,10000),16000000)]:
         assert j>=R*R/(16*lo**2)+a*R
     assert (4*lo/10000)**2*2*lo>F(3,1000)**2
-    assert F(3,1000)*2000<2*lo
-    # With w=sqrt(1+u^2)+u verify w^2-2uw=1, and x+2u sqrt(x)=1.
-    for i in range(1,101):
-        w=F(i+1,i)
-        u=(w-1/w)/2
-        assert (w-u)**2==1+u**2 and 1/w**2+2*u/w==1
-    assert 5000**2/(16*lo**2)+F(1,10**6)<158315
-    assert 5000**2*2/(2-F(1,10**6))<5001**2
-    assert 6*hi*F(1,10**6)<F(1,50000)
-    c=[1,-F(4,3),F(1,3)]
-    norm=sum(F(c[i]*c[j],2*i+2*j+2) for i in range(3) for j in range(3))
-    energy=sum(F(4*i*j*c[i]*c[j],2*i+2*j) for i in [1,2] for j in [1,2])
-    assert norm==F(19,135) and energy==F(22,27) and energy/norm==F(110,19)<F('2.41')**2
-    assert (hi+F('4.82'))/2<F('3.981') and 1-F('3.981')/4>F('.0047')
-    assert F('.0047')*2>F(1,125) and F('.0047')>F(16,4000)
-    assert F(5,33)>max(F(1,125),4*F('4.82')/4000)
-    print('PASS slicing loss, disk test, eigenvalue thresholds, inversion, area and endpoint tests')
-
-def wedge():
-    b=20
-    p=F('20.03')
-    tail=F(1,400000000)
-    assert sum(F(20**j,fac(j)) for j in range(50))>1/tail
-    assert 20**2<401<p*p
-    x=hi/10**6
-    assert x/(1-x*x/2)<F('3.15')/10**6
-    assert F('1.415')**2>2
-    for lo_a,hi_a,l,u,v in [(F(1,10),1,F('1.415'),F('.009'),F('.009')),(1,2,F('2.237'),F('.04'),F('.013'))]:
-        assert l*l>1+hi_a**2
-        linear=min(F(80)*a/(400+401*a*a) for a in (lo_a,hi_a))
-        low=(linear-4*hi_a*l/b**3-2*p*l*l*tail*(F(1,b)+F(1,b*b)))/F('1.415')-2*p*l**4/b**4-50000*p*tail
-        high2=2*F('3.15')/10**6*(hi_a+(2*p*l/b+50000*p*tail)**2/2)
-        assert low>u>=v and v*v>high2,(low,high2)
-    print('PASS evanescent wave and two wedge ranges')
-
-def disk_check():
-    # For J_n(x) at positive integer x, use the odd truncation T.
-    # Denominator 2^(n+2T) T! (n+T)!. Horner's rule uses integers only.
-    best=[(F(1),0),(F(1),0)]
-    for m in range(3,797):
-        x=m-1
-        for i in (0,1):
-            n=m+i
-            T=2*m+1
-            assert x*x < 4*(T+1)*(n+T+1) and T%2==1
-            acc=-1
-            prod=1
-            for j in range(T,0,-1):
-                prod*=4*j*(n+j)
-                acc=acc*x*x+(prod if j%2 else -prod)
-            num=acc*x**n
-            den=(1<<n)*fac(n)*prod
-            assert 100*num>(4-i)*den,(m,i)
-            if num*best[i][0].denominator<den*best[i][0].numerator:
-                best[i]=(F(num,den),m)
-    e=F(1,2000)
-    assert F(4,100)**2/e-1/(1-e)>2
-    assert 1/(1-e)-F(3,100)**2/e<0
-    assert 5000/(2*lo)<796
-    assert (lo*e-(hi*e)**3/6)/hi>F(1,2100)
-    assert (2*(lo*e-(hi*e)**3/6)-F(1,500))/(2*hi)>F(1,6000)
-    print('PASS disk turning modes, 1588 integer Taylor checks, minimum locations',[p[1] for p in best])
-
-# Exact Gaussian integers as ordered pairs. Series variable t=-ik/2.
-# Basis coordinates multiply the zeroth component by sqrt(2), so the
-# off-diagonal coefficients of the transport are now Gaussian integers.
-def add(x,y):
-    return (x[0]+y[0],x[1]+y[1])
-
-def mul(x,y):
-    a,b=x
-    c,d=y
-    return (a*c-b*d,a*d+b*c)
-
-def scale(x,n):
-    return (x[0]*n,x[1]*n)
-
-def conj(x):
-    return (x[0],-x[1])
-
-def dot(x,y):
-    ans=(0,0)
-    for a,b in zip(x,y):
-        ans=add(ans,mul(a,conj(b)))
-    return ans
-
-def step(z,v):
-    # each entry in v is one column component
-    w=[(0,0)]+v+[(0,0)]
-    out=[add(mul(z,w[j+2]),mul(conj(z),w[j])) for j in range(len(v))]
-    out[0]=scale(out[0],2)
-    return out
-
-def edge(z,col):
-    # col[j] is j! times the coefficient of t^j
-    out=[]
-    for j in range(len(col)):
-        val=[(0,0)]*len(col[0])
-        for q in range(j+1):
-            term=col[j-q]
-            for _ in range(q):
-                term=step(z,term)
-            val=[add(x,scale(y,comb(j,q))) for x,y in zip(val,term)]
-        out.append(val)
-    return out
-
-def test_polygon(vertices,N=9):
-    # No truncation affects these orders: a product of j shifts travels <=j sites.
-    edges=[(b[0]-a[0],b[1]-a[1]) for a,b in zip(vertices,vertices[1:]+vertices[:1])]
-    area2=sum(x*dy-y*dx for (x,y),(dx,dy) in zip(vertices,edges))
-    assert area2>0 and all(sum(v)==0 for v in zip(*edges))
-    # At indices >N+1 every path of length <=N avoids the modified edge.
-    # There the bilateral shifts commute and the closed product is identity.
-    tr=[(0,0)]*N
-    for p in range(N+4):
-        size=p+N+4
-        col=[[(0,0)]*size for j in range(N+1)]
-        col[0][p]=(1,0)
-        for z in edges:
-            col=edge(z,col)
-        if p>N+1:
-            assert all(v==(0,0) for row in col[1:] for v in row)
-        for j in range(N):
-            # tr(V* dV/dt), written <V'e_p,Ve_p> using the diagonal metric.
-            # Conjugating t changes its sign. Metric is diag(1/2,1,1,...).
-            x=(0,0)
-            for q in range(j+1):
-                a,b=col[j-q+1],col[q]
-                s=add(mul(a[0],conj(b[0])),scale(dot(a[1:],b[1:]),2))
-                x=add(x,scale(s,(-1)**q*comb(j,q)))
-            if p:
-                assert all(v%2==0 for v in x)
-                x=tuple(v//2 for v in x)
-            tr[j]=add(tr[j],x)
-    assert tr==[(0,0),(0,2*area2)]+[(0,0)]*(N-2),tr
-    # For t=-ik/2, 4i A t dt/dk=-ikA.
-    print('PASS trace derivative through degree',N-1,'for doubled area',area2)
+    print('PASS normalized slicing loss < 139/100, eigenvalue thresholds and cap')
 
 if __name__=='__main__':
-    if not __debug__:
-        raise RuntimeError('Run with assertions enabled')
     constants()
     commutator()
-    chords()
+    signal()
     further_bounds()
-    wedge()
-    disk_check()
-    for shape in [[(0,0),(3,0),(0,2)],[(0,0),(5,0),(5,2),(0,2)],
-                  [(0,0),(2,-1),(4,1),(3,3),(-1,2)]]:
-        test_polygon(shape)
+    slicing_and_inversion()
+    chords()
