@@ -1,0 +1,1034 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=29mm,bottom=30mm,left=29mm,right=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={An explicit perimeter term in the Neumann Pólya inequality for planar convex domains},pdfauthor={Peiwei Wu and Qian Peng}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{N_N^{<}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\cstrip}{c_{\mathrm{strip}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\title{An explicit perimeter term in the Neumann Pólya inequality for planar convex domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bounded planar convex domain of area $A$ and perimeter $P$, the number of Neumann eigenvalues strictly below $\lambda>0$ exceeds $A\lambda/(4\pi)$ by at least
+$\max\{10^{-36},10^{-40}P\sqrt\lambda\}$. When $P\sqrt\lambda\ge 50\,000$ the surplus is at least $P\sqrt\lambda/10\,000$, with no lower bound on the inradius. We obtain a trace estimate from the one-sided phase method of Tang and Wang. At large scaled perimeter we test the boundary transport by waves reflected across supporting lines. On the intervening bounded range we continue the direction of a plane wave to a complex strip and bound its growth by convex slice estimates. We also determine the optimal leading coefficient in a thin regime. It is $1/(2\pi)-1/8$, strictly smaller than the Weyl boundary coefficient.
+\end{abstract}
+
+\section{The perimeter surplus}\label{sec:intro}
+
+Let $\Omega$ be a nonempty bounded open convex subset of $\R^2$. Write $A=|\Omega|$ and $P=|\partial\Omega|$ for its area and perimeter. We use the Neumann Laplacian defined by the energy on $H^1(\Omega)$, with eigenvalues
+\[
+ 0=\mu_0<\mu_1\le\mu_2\le\cdots
+\]
+repeated according to multiplicity. Put
+\[
+ \NN(\lambda)=\#\{j\ge0:\mu_j<\lambda\},\qquad
+ \delta_\Omega(\lambda)=\NN(\lambda)-\frac{A\lambda}{4\pi},\qquad
+ s=P\sqrt\lambda .
+\]
+At a positive eigenvalue the count includes the constant mode and excludes the entire eigenspace at the threshold.
+
+\begin{theorem}\label{thm:main}
+For every such $\Omega$ and every $\lambda>0$,
+\begin{equation}\label{eq:main}
+ \NN(\lambda)\ge \frac{A\lambda}{4\pi}
+     +\max\{10^{-36},\,10^{-40}P\sqrt\lambda\}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:large}
+ \delta_\Omega(\lambda)\ge
+ \begin{cases}
+  1/400 & \text{if }s\ge 5\,000,\\
+  s/50\,000 & \text{if }s\ge 10\,000,\\
+  s/10\,000 & \text{if }s\ge 50\,000.
+ \end{cases}
+\end{equation}
+Each bound holds on its full indicated range.
+\end{theorem}
+
+The large parameter in \eqref{eq:large} measures the length of the boundary in units of $\lambda^{-1/2}$. The domain need not be wide even in these units. For example, a rectangle can have arbitrarily large $s$ while only its lowest transverse mode contributes to the count. This example also identifies a limitation on any shape-uniform estimate.
+
+\begin{theorem}\label{thm:thin}
+Measure lengths on $\sqrt\lambda\,\Omega$. Let $D$ be its diameter and $H$ its extent perpendicular to a chosen diameter. Then
+\begin{equation}\label{eq:thin}
+ \delta_\Omega(\lambda)\ge \cstrip s-\tfrac32\sqrt{DH^3}-2,
+ \qquad \cstrip=\frac1{2\pi}-\frac18 .
+\end{equation}
+The coefficient is optimal as $s\to\infty$ with $H^3=o(D)$.
+\end{theorem}
+
+Indeed, at $\lambda=1$ on $(0,L)\times(0,\pi)$ the spectrum is
+$(\pi j/L)^2+n^2$, $j,n\ge0$, by the orthogonal cosine bases on the two intervals. The row $n=1$ starts at the excluded endpoint. Hence
+\begin{equation}\label{eq:rectangle}
+ \frac{\delta_\Omega(1)}P
+  =\frac{\lceil L/\pi\rceil-L/4}{2(L+\pi)}
+  \longrightarrow \cstrip=0.03415494\ldots < \frac1{4\pi}.
+\end{equation}
+Here $D=\sqrt{L^2+\pi^2}$ and $H=2\pi L/D$. Including the endpoint would add at most two modes. Thus even an error $o(s)$ uniform over convex domains cannot restore the full Weyl boundary coefficient $1/(4\pi)$. The linear order in \eqref{eq:large} is sharp; we do not claim that $1/10\,000$ is optimal. We prove the lower bound in Theorem~\ref{thm:thin} in Section~\ref{sec:thin}.
+
+\subsection{Eigenvalues and the role of a cap}
+For $a>0$ and $k\ge1$, set
+\[
+ u_a=\frac{a\sqrt\pi P}{\sqrt{Ak}},\qquad
+ U_a(k)=\frac{4\pi k}{A}\big(\sqrt{1+u_a^2}+u_a\big)^{-2}.
+\]
+\begin{corollary}\label{cor:eigen}
+For every integer $k\ge1$,
+\begin{equation}\label{eq:eigen}
+ \mu_k\le \min\left\{\frac{4\pi}{A}(k-10^{-36}),\ U_{10^{-40}}(k)\right\}
+ <\frac{4\pi k}{A}.
+\end{equation}
+For $k\ge 640\,000$ one has $\mu_k\le U_{1/50\,000}(k)$, and for $k\ge16\,000\,000$,
+\begin{equation}\label{eq:cap}
+ \mu_k\le U_{1/10\,000}(k)\le \frac{4\pi k}{A}
+ -\min\left\{\frac{2\pi k}{A},\ \frac{3P\sqrt k}{1000 A^{3/2}}\right\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At $\lambda=\mu_k$ we have $\NN(\mu_k)\le k$, including when $k$ is inside a block of equal eigenvalues. The positive solution of $Ax/(4\pi)+aP\sqrt{x}=k$ is $x=U_a(k)$, proving \eqref{eq:eigen} from \eqref{eq:main}. If the correction $as$ starts at $s=R$, then $P\sqrt{U_a(k)}\ge R$ as soon as
+\[
+ k\ge \frac{AR^2}{4\pi P^2}+aR .
+\]
+In this case $\NN(\lambda)>k$ for every $\lambda>U_a(k)$. By $4\pi A\le P^2$ (proved below) it suffices that $k\ge R^2/(16\pi^2)+aR$. The last two rows of \eqref{eq:large} give the stated indices. For \eqref{eq:cap} take $a=10^{-4}$. Either $U_a(k)\le 2\pi k/A$ or the improvement $4\pi aP\sqrt{U_a(k)}/A$ exceeds $4\pi a\sqrt{2\pi}\,P\sqrt{k}/A^{3/2}$, with $4\pi a\sqrt{2\pi}>0.003$.
+\end{proof}
+
+
+The cap cannot simply be removed. For any fixed $C>0$ and any fixed positive index, take rectangles of area one and unbounded perimeter. Then $4\pi k/A-CP\sqrt k/A^{3/2}$ becomes negative. By contrast, the quadratic bound in \eqref{eq:eigen} stays positive for every rectangle.
+
+\subsection{Relation to earlier work}
+Pólya's discussion of eigenvalue inequalities in \cite{P54} and his tiling argument in \cite{P61} are the classical starting points. Kröger's plane-wave estimates \cite{Kroger} give sharp semiclassical bounds for sums of Neumann eigenvalues. For convex domains Frank and Larson \cite{FL} extend semiclassical Riesz mean inequalities to exponents below one; see also their two-term estimates \cite{FLtwo}. A bound on a positive-order mean cannot simply be differentiated to give a pointwise bound on the unsmoothed count.
+
+Filonov \cite{Filonov} obtained a lower bound proportional to $A\lambda$ for all planar convex domains. Filonov, Levitin, Polterovich and Sher proved the Neumann inequality for the disk in \cite{FLPS} and treated higher-dimensional Neumann balls in \cite{FLPSnew}; see also the independent work of Li \cite{Li}. He, Jiang, Lin and Wang \cite{HJLW} formulated the enhanced Neumann Pólya inequality with a maximum of a positive constant and a boundary-order term. Formula~\eqref{eq:main} gives explicit choices for both terms simultaneously over the planar convex class.
+
+Most directly, Tang and Wang \cite[Theorem~1.1]{TW} proved strict Neumann Pólya for every bounded simply connected planar Lipschitz domain, thus in particular for every planar convex domain. They also obtained the positive remainder $4\pi k-A\mu_k\ge2\|I-V_{\sqrt{\mu_k}}\|>0$ in the notation of Section~\ref{sec:phase}. The weighted boundary shift, its plane-wave realization, the area phase and the one-sided counting method used here are due to them. Our aim is a uniform quantitative estimate. We complete the initial data by a holomorphic function and a scalar and obtain a bound involving the trace norm. Unlike the operator norm of a difference of unitaries, the sum of the phase displacements can grow with $s$.
+
+Our separate preprint \cite{WP} treats a uniform boundary surplus on convex bodies in dimensions $d\ge2$ in the limit $\sqrt\lambda\,r(\Omega)\to\infty$, where $r$ is the inradius, and also discusses strict planar inequalities. In \eqref{eq:rectangle}, $\sqrt\lambda\,r(\Omega)=\pi/2$ for $L\ge\pi$, although $s\to\infty$. Here neither the threshold nor the coefficient involves $r$. No result from a preprint is used in the proof.
+
+\subsection{Structure of the proof}
+First we control the total displacement of a unitary transport once around the boundary by the surplus. The essential point is to bound a whole arc of phases near the accumulation point, including at a multiple Neumann eigenvalue (Section~\ref{sec:phase}). We then dilate by $\sqrt\lambda$, which reduces the problem to frequency one and changes $P$ to $s$. Longitudinal trial functions suffice for small mean width. Otherwise, at large perimeter we compare two reflected waves at the far end of a normal chord. The integrated error is bounded independently of the perimeter, and a commutator controls the number of times each direction is tested (Sections~\ref{sec:geometry}--\ref{sec:long}).
+
+That error is too large on the intervening range. Here a small surplus would force a certain nonnegative quadratic form to have very small mean on real directions. At a complex direction, a geometric sequence gives a lower bound for the form in terms of the energy of a decaying wave. We relate the two by a strip mean-value inequality. Convexity controls the growth on the other edge of the strip, including the contribution of flat faces (Sections~\ref{sec:complex}--\ref{sec:strip}). The only numerical verifications needed are finite scalar inequalities. Their rational bounds are specified in the text and Appendix~\ref{app:checks}; no numerical spectrum is used.
+
+\section{A one-sided phase estimate}\label{sec:phase}
+
+We work on the original domain and vary the frequency $\kappa$. Inner products are linear in the first variable. We record the boundary and compactness facts used in this section in Appendix~\ref{app:analysis}.
+
+\subsection{Transport and area}
+Identify the plane with $\C$. Translate a boundary point to zero and let $z=x+iy$ be the counterclockwise arclength parametrization starting there, with parameter $l\in[0,P]$. The outer normal is $-iz'$ almost everywhere. On $\HH=\ell^2(\mathbb N_0)$ use the weighted shift and self-adjoint operators
+\[
+ Se_0=\sqrt2 e_1,\qquad Se_n=e_{n+1}\quad(n\ge1),\qquad
+ T_0=\frac{S+S^*}2,\qquad B=\frac{S-S^*}{2i}.
+\]
+Define
+\begin{equation}\label{eq:transport}
+ C=-\tfrac i2(z'S^*+\bar z'S)=-i(x'T_0+y'B),\quad
+ W'=\kappa CW,\quad W(0)=I,\quad V_\kappa=W(P).
+\end{equation}
+The iterated integral of order $n$ has norm at most $(|\kappa|\int\|C\|)^n/n!$, so the series converges in norm. Skew-adjointness and the reverse evolution give unitarity for real $\kappa$. Changing the cut conjugates $V_\kappa$ by transport to the new cut. A rotation through $\beta$ conjugates the generators by the unitary $D_\beta$ defined by $D_\beta e_n=e^{-in\beta}e_n$.
+
+\begin{proposition}\label{prop:phase}
+The map $\kappa\mapsto V_\kappa-I$ is continuously differentiable in trace norm. For every $\kappa>0$,
+\begin{equation}\label{eq:phase}
+ \delta_\Omega(\kappa^2)\ge
+ \max\left\{\frac{\|I-V_\kappa\|_1}{2\pi},
+             \frac{\|I-V_\kappa\|_{\HS}^2}{3\pi}\right\}>0 .
+\end{equation}
+If $\kappa^2$ is not a Neumann eigenvalue, the arguments $\phi\in[0,2\pi)$ of $V_\kappa$, with multiplicities and argument zero assigned to $1$, satisfy
+\begin{equation}\label{eq:phase-sum}
+ \sum\phi\le 2\pi\delta_\Omega(\kappa^2).
+\end{equation}
+\end{proposition}
+
+Put $C_0(l)=\int_0^l C$, which vanishes at both endpoints. Parameter differentiation of \eqref{eq:transport} and integration of $(W^*C_0W)'=W^*(C+\kappa[C_0,C])W$ give
+\[
+ V_\kappa^*\partial_\kappa V_\kappa
+ =\int_0^P W^*CW\dd l=-\kappa\int_0^P W^*[C_0,C]W\dd l.
+\]
+With $P_j$ the projection onto $e_j$, one has $[S^*,S]=2P_0-P_1$ and
+\[
+ [C_0,C]=\tfrac i2\im(\bar z z')(2P_0-P_1).
+\]
+The last integral is trace-norm continuous because the commutator has fixed finite rank and integrable coefficients. Multiplying by $V_\kappa$ and integrating from $0$ gives $V_\kappa-I$ in trace norm, since it does so in operator norm. The area formula $2A=\int\im(\bar z z')$ now yields
+\begin{equation}\label{eq:area-law}
+ \tr(V_\kappa^*\partial_\kappa V_\kappa)=-i\kappa A .
+\end{equation}
+This determines the local variation of the sum of arguments. To count whole turns we must control phases close to $2\pi$; bounding just the eigenspace at $1$ would not suffice.
+
+\subsection{Plane waves and a completion of their initial data}
+Write $\partial=(\partial_x-i\partial_y)/2$, $\bar\partial=(\partial_x+i\partial_y)/2$, $\tau=-i\kappa/2$, $\alpha=\tau^2$, and $d\sigma(\theta)=d\theta/(2\pi)$ on the circle. For $\kappa>0$, set
+\[
+ d(\theta)=(\cos\theta,\sin\theta),\qquad
+ u(X)=\int a(\theta)e^{-i\kappa X\cdot d(\theta)}\dd\sigma(\theta),\qquad a\in L^2(d\sigma).
+\]
+On the boundary put $Y_0=u/\sqrt2$ and $Y_n=\tau^{-n}\partial^n u$ for $n\ge1$. These are the nonnegative Fourier coefficients of the integrand, with weight $1/\sqrt2$ at zero. Thus $Y$ is a periodic Lipschitz $\HH$-valued function. With $f=u\circ z$ and $g=\partial_\nu u$,
+\begin{equation}\label{eq:jets}
+ Y'=\kappa CY-ig e_0/\sqrt2,\qquad
+ g=-if'+2i\bar z'(\bar\partial u)\circ z.
+\end{equation}
+Indeed $f'=2z'(\partial u)\circ z-ig$ gives the first row, and $\bar\partial\partial u=\alpha u$ gives the others.
+
+The density $e^{in\theta}$, $n\ge1$, has initial vector $e_n$, but its wave on a fixed bounded set decays factorially with $n$, by expansion of the exponential. We replace the positive initial coefficients by a holomorphic function and retain a scalar to avoid evaluating a general $H^1$ function at the cut. Define
+\[
+ \mathcal X=\{h\in H^1(\Omega):\bar\partial h=0,\ \textstyle\int_\Omega h=0\}\oplus\C,
+ \qquad \|(h,c)\|_{\mathcal X}^2=\|\nabla h\|_2^2+|c|^2 .
+\]
+For holomorphic $H^1$ functions, let $J$ denote the holomorphic primitive vanishing at the cut. It maps boundedly into $H^2$: for smooth inputs its first derivatives are $h,ih$, so subtracting the mean and applying Poincaré bounds the $H^2$ norm. The uniform bound from Appendix~\ref{app:analysis} permits normalization at the cut. Inward homotheties approximate the input by holomorphic functions smooth up to the boundary, giving the assertion and $(Jh\circ z)'=z'(h\circ z)$ by trace convergence.
+
+For $p\ge0$ define, at $\xi\in\Omega$,
+\begin{equation}\label{eq:primitive}
+ U_{-p}(\xi)=\sum_{j\ge0}\frac{\alpha^j\bar\xi^j}{j!}J^{j+p}h(\xi),\qquad
+ u=U_0,\quad F_{-p}=U_{-p}\circ z,\quad f=F_0 .
+\end{equation}
+Here and below the notation $u\circ z$ includes the Sobolev trace. The operators giving $u-h$ and $U_{-p}$ for $p\ge1$ are bounded into $H^2$, locally norm-continuous in $\kappa$, with at most geometric growth in $p$. Indeed multiplication by $\bar\xi^j$ costs at most $C_\Omega(1+j)^2(1+\operatorname{diam}\Omega)^j$ in $H^2$, and the factorial dominates all geometric factors in $j$. Differentiation gives $\bar\partial U_{-p}=\alpha U_{-p-1}$ and, for $p\ge1$,
+\begin{equation}\label{eq:negrows}
+ \partial U_{-p}=U_{-p+1},\qquad
+ F_{-p}'=z'F_{-p+1}+\alpha\bar z'F_{-p-1} .
+\end{equation}
+In particular $-\Delta u=\kappa^2 u$. The trace identities follow first for smooth inputs and then by approximation.
+
+Solve the following system starting at $(w,y_1,y_2,\ldots)=(c,0,0,\ldots)$:
+\begin{equation}\label{eq:aux}
+ \begin{aligned}
+ w'&=2\alpha\bar z'F_{-1}+2\tau z'y_1,\\
+ y_1'&=\tau\big(z'y_2+\bar z'(w-f)\big),\\
+ y_n'&=\tau(z'y_{n+1}+\bar z'y_{n-1})\qquad(n\ge2).
+ \end{aligned}
+\end{equation}
+The coefficient is bounded and the forcing belongs to $L^2$, so the integral equation gives a bounded solution operator into $H^1([0,P];\HH)$, norm-continuous in $\kappa$ even at zero. Put $\Delta w=w(P)-c$ and define an endpoint map and a Hermitian quadratic form by
+\begin{align}
+ \mathcal L_\kappa(h,c)&=(\Delta w/\sqrt2,y_1(P),y_2(P),\ldots),\label{eq:endpoint}\\
+ \mathcal Q_\kappa(h,c)&=2\int_\Omega (|\nabla u|^2-\kappa^2|u|^2)\dd X\notag\\[-2pt]
+ &\quad+\im\left[\int_0^P(f\overline{w'}+2\alpha\bar z'F_{-1}\bar w)\dd l-c\overline{\Delta w}\right].\label{eq:completed}
+\end{align}
+On $\mathcal X$ the form is represented by $2I+K_\kappa$ with $K_\kappa$ compact self-adjoint and norm-continuous. In fact $u-h$ is compact into $H^1$, $u$ is compact into $L^2$, the two traces $f,F_{-1}$ are compact into boundary $L^2$, and the scalar terms have finite rank. Polarizing each product gives the assertion. At zero $\mathcal Q_0=2\|\nabla h\|_2^2$.
+
+\begin{lemma}\label{lem:completion}
+For $\kappa>0$ there is a linear injection $\mathcal T_\kappa:\HH\to\mathcal X$ such that
+\begin{equation}\label{eq:pullback}
+ \mathcal L_\kappa\mathcal T_\kappa v=(I-V_\kappa)v,\qquad
+ \mathcal Q_\kappa(\mathcal T_\kappa v)=2\im\ip{v}{(I-V_\kappa)v} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $h$ equal to $\sum_{n\ge1}v_n\tau^n\xi^n/n!$ minus its area mean. Set $a_0=h(0)$, $c=2a_0-\sqrt2 v_0$ and $\mathcal T_\kappa v=(h,c)$. The Taylor coefficients and then $c$ recover $v$. Expanding $\exp(\tau\xi e^{-i\theta}+\tau\bar\xi e^{i\theta})$ shows that \eqref{eq:primitive} gives the wave with density $a_0+\sum_{n\ge1}v_ne^{in\theta}$. Thus $Y(0)=v+(c-a_0)e_0/\sqrt2$.
+
+For $Z=Wv$, equations \eqref{eq:jets} and \eqref{eq:aux} give
+\[
+ Y-Z=((w-f)/\sqrt2,y_1,y_2,\ldots),\qquad \sqrt2 Z_0=2f-w .
+\]
+Indeed the initial data agree and the first row cancels the derivative of $f$. Taking endpoint differences proves the first identity. Integrating $\ip{Y}{Z}'=-ig\overline{Z_0}/\sqrt2$ gives
+\[
+ 2\ip{v}{(I-V_\kappa)v}
+ =i\int_0^P g(2\bar f-\bar w)\dd l-(c-a_0)\overline{\Delta w}.
+\]
+Green's formula identifies $\int g\bar f$ with the interior energy difference. By \eqref{eq:jets},
+\[
+ i\int g\bar w=a_0\overline{\Delta w}-\int f\overline{w'}-2\alpha\int\bar z'F_{-1}\bar w .
+\]
+The point value $a_0$ cancels. Taking imaginary parts gives \eqref{eq:completed}.
+\end{proof}
+
+\subsection{The endpoint kernel}
+\begin{lemma}\label{lem:kernel}
+For $\kappa>0$, $\dim\ker\mathcal L_\kappa\le m(\kappa)$, where $m(\kappa)$ is the Neumann multiplicity at $\kappa^2$ (zero off the spectrum).
+\end{lemma}
+\begin{proof}
+First suppose $r$ has an $H^1(\Omega)$ lifting $a$ and $\int_{\partial\Omega}r\overline{\partial_\nu p}=0$ for all plane waves $p$ of frequency $\kappa$. We show that $r$ is the trace of a Neumann solution, possibly zero. Form the compactly supported distribution
+\[
+ G=-\operatorname{div}(\mathbf1_\Omega\nabla a)-\kappa^2\mathbf1_\Omega a\in H^{-1}(\R^2).
+\]
+Integrating by parts onto each plane wave shows that $\widehat G$ vanishes on $|\xi|=\kappa$. It is smooth there, so division by $|\xi|^2-\kappa^2$ gives a locally bounded function. At infinity the $H^{-1}$ bound shows that this quotient is the Fourier transform of some $a_*\in H^1(\R^2)$.
+
+Outside a disk $a_*$ solves Helmholtz and belongs to $L^2$. To see that it vanishes there, multiply its $n$th angular Fourier coefficient by $\sqrt\rho$, where $\rho$ is radius. The resulting $v\in L^2(d\rho)$ satisfies
+\[
+ v''+\kappa^2v=(n^2-1/4)\rho^{-2}v .
+\]
+Undo the free rotation on $(v,v'/\kappa)$. The remaining matrix is integrable at infinity. Its fundamental matrix and inverse are bounded by the exponential of the integral of its norm, hence converge by the integral equation to mutually inverse limits. A nonzero solution would give a nonzero sinusoid plus $o(1)$ in the first coordinate, contrary to square integrability. Analyticity and connectedness of the exterior give vanishing throughout $\R^2\setminus\overline\Omega$. Thus $a_*$ has zero trace. Testing $(-\Delta-\kappa^2)a_*=G$ with whole-plane extensions of arbitrary $H^1(\Omega)$ functions proves that $a-a_*|_\Omega$ is a weak Neumann solution with trace $r$.
+
+Now let $(h,c)\in\ker\mathcal L_\kappa$. On the parameter circle the vector $D_*=((w-f)/\sqrt2,y_1,\ldots)$ satisfies
+\[
+ D_*'=\kappa CD_*-ig e_0/\sqrt2,\qquad g=-if'+2i\alpha\bar z'F_{-1}
+\]
+distributionally, since $w,y_n$ have matching endpoints. Pair with the periodic jet of a plane-wave superposition $p$ and integrate the derivative of the inner product. The transport terms cancel, giving
+\[
+ \int g\bar p=\int(w-f)\overline{\partial_\nu p}.
+\]
+This uses only $D_*\in L^2$ and an $H^1$ test jet, with $f'$ integrated by parts. Green's formula for the smooth approximants in \eqref{eq:primitive}, followed by trace convergence, gives $\int g\bar p=\int f\overline{\partial_\nu p}$. By varying the density and using continuity in direction, $r=w-2f$ satisfies the preceding orthogonality for each individual plane wave. It admits a lifting because $w$ is periodic $H^1$ and $f$ has lift $u$.
+
+It remains to show that this map to Neumann traces is injective. If $w=2f$, put $F_n=\tau^ny_n$ for $n\ge1$. Equations \eqref{eq:negrows} and \eqref{eq:aux} give
+\[
+ F_n'=z'F_{n+1}+\alpha\bar z'F_{n-1}\qquad(n\in\Z).
+\]
+Now $F_0=w/2\in H^1$ and $\|F_n\|_\infty\le C_1 C_2^{|n|}$ for some $C_2\ge1$, by the primitive bounds and \eqref{eq:aux}. Define
+\[
+ H_n=\sum_{j\ge0}\frac{(-\alpha\bar z)^j}{j!}F_{n-j} .
+\]
+The recurrence justifies absolute convergence also of the weak derivatives in $L^\infty$. The $\bar z'$ terms cancel, so $H_n'=z'H_{n+1}$. Multiplication of the opposite exponential series gives $H_0=h\circ z$. For $n\ge1$, $H_n(0)=0$ because $z(0)=0$ and $y_n(0)=0$. Since $\|H_n\|_\infty\le C_3 C_2^n$ for $n\ge0$, iterating the integral equation yields
+\[
+ |H_0(l)-H_0(0)|\le C_3(C_2 l)^n/n!\qquad(n\ge1).
+\]
+Thus $h$ has constant trace. Harmonic uniqueness and the mean-zero normalization imply $h=0$, whence $w=0$ and $c=0$. This proves injectivity and the lemma.
+\end{proof}
+
+\subsection{Counting near the accumulation point}
+\begin{proof}[Proof of Proposition~\ref{prop:phase}]
+Fix $\kappa_*>0$ and $\mathcal Z=(\ker\mathcal L_{\kappa_*})^\perp$. For some $M\ge0$, $c_*>0$ and all $\kappa$ near $\kappa_*$,
+\begin{equation}\label{eq:coercive}
+ \mathcal Q_\kappa(x)+M\|\mathcal L_\kappa x\|^2\ge c_*\|x\|_{\mathcal X}^2
+ \qquad(x\in\mathcal Z).
+\end{equation}
+Otherwise at $\kappa_*$ we could find unit vectors $x_j\in\mathcal Z$ with left side less than $1/j$ for $M=j$. Boundedness of the form forces $\mathcal L_{\kappa_*}x_j\to0$. A weakly convergent subsequence has limit zero by injectivity on $\mathcal Z$. Compactness of $K_{\kappa_*}$ then gives $\mathcal Q_{\kappa_*}(x_j)\to2$, a contradiction. Norm continuity extends the estimate to a neighborhood.
+
+In an eigenbasis of the compact normal operator $V_\kappa-I$, the pullback of the left side by \eqref{eq:pullback} is diagonal with entries
+\[
+ 2\sin\phi+M|1-e^{i\phi}|^2 .
+\]
+These are negative on $(2\pi-\epsilon,2\pi)$ for sufficiently small $\epsilon>0$. Any finite span of eigenvectors in this arc of dimension greater than $m(\kappa_*)$ would have a nonzero vector mapped into $\mathcal Z$ by Lemmas~\ref{lem:completion} and~\ref{lem:kernel}. This contradicts \eqref{eq:coercive}. Thus the arc contains at most $m(\kappa_*)$ phases throughout the neighborhood. Near zero, $\mathcal Q_\kappa$ is positive on $c=0$ by its value at zero, so the same argument with $M=0$ bounds the number in $(\pi,2\pi)$ by one.
+
+The sum $\Phi(\kappa)=\sum\phi$ converges: near zero the arguments are bounded by a constant times their chord lengths, and only finitely many lie near $2\pi$. Consider
+\[
+ \mathcal I(\kappa)=\frac{A\kappa^2/2+\Phi(\kappa)}{2\pi} .
+\]
+Locally choose a cut angle $\beta\in(0,2\pi)$ missing the spectrum. With arguments in $(\beta-2\pi,\beta)$ the phase sum is $-i\tr\log_\beta V_\kappa$, since $\log_\beta 1=0$. Its derivative is $-\kappa A$ by \eqref{eq:area-law}. Indeed integrate $\log_\beta\xi$ times the resolvent around the spectrum in the slit plane, subtracting the resolvent of $I$ for trace-norm convergence. After differentiation, cyclicity combines the two resolvents into the squared resolvent. The scalar Cauchy derivative formula in the eigenbasis gives $\tr(V_\kappa^{-1}\partial_\kappa V_\kappa)$ for the derivative of the log trace. The cut stays in a gap by norm continuity.
+
+Thus the local value of $\mathcal I$ with these arguments is constant. Restoring arguments in $[0,2\pi)$ adds the number of phases in $(\beta,2\pi)$. Near zero take $\beta=\pi$; the local constant is zero by continuity to $\kappa=0$, hence $\mathcal I\le1$. Elsewhere choose $\beta$ in the controlled arc. Then $\mathcal I$ is locally constant off Neumann frequencies and its increase across any positive frequency is at most the corresponding multiplicity. Induction gives $\mathcal I(\kappa)\le\NN(\kappa^2)$ off the spectrum, which is \eqref{eq:phase-sum}.
+
+Each $\phi$ dominates $|1-e^{i\phi}|$ and also $\tfrac23|1-e^{i\phi}|^2$. For the latter, the only interior local minimum of $\phi-\tfrac43(1-\cos\phi)$ is at $\pi-\arcsin(3/4)$, where the difference is positive since $\sin(0.9)>3/4$ and $\pi-0.9>(4+\sqrt7)/3$. Summation proves \eqref{eq:phase} off the spectrum. At an eigenfrequency take limits from below in trace norm; the strict count is unchanged. Finally \eqref{eq:pullback} and Lemma~\ref{lem:kernel} imply $\dim\ker(I-V_\kappa)\le m(\kappa)<\infty$, so $V_\kappa\ne I$.
+\end{proof}
+
+\section{Geometry at unit frequency}\label{sec:geometry}
+
+Dilation by $\sqrt\lambda$ divides each eigenvalue by $\lambda$, by change of variables in the form. From now on use $A,P$ for the dimensions after this dilation, and put
+\[
+ \delta=\NN(1)-A/(4\pi),\qquad V=V_1 .
+\]
+All terminating decimals in estimates denote exact rationals. Subtracting the arclength mean from $z$ and applying Cauchy--Schwarz to the area integral gives
+\[
+ 2A\le \|z\|_2\|z'\|_2\le \frac{P}{2\pi}\|z'\|_2^2=\frac{P^2}{2\pi},
+\]
+by the mean-zero periodic Wirtinger inequality, immediate from Fourier series. In particular
+\begin{equation}\label{eq:small}
+ P\le11\quad\Longrightarrow\quad \delta\ge 1-121/(16\pi^2)>0.2
+\end{equation}
+by the constant mode alone.
+
+Place a diameter from $(0,0)$ to $(D,0)$. Denote the lower and upper graphs by $f\le0\le g$, the width by $w=g-f$, and the transverse extent by $H=\max g-\min f$. The heights $-f,g$ are nonnegative concave functions vanishing at the endpoints by the diameter condition. Their total variation sums to $2H$, so
+\begin{equation}\label{eq:diam}
+ 2D\le P\le2D+2H\le4D .
+\end{equation}
+
+\begin{lemma}[Longitudinal tests]\label{lem:sines}
+Over any interval of length $l$ along the diameter, with zero trace required on the vertical cuts, there is a trial space of dimension at least $l/\pi-1$ with Rayleigh quotients strictly below one. In particular,
+\begin{equation}\label{eq:longitudinal}
+ \delta\ge D/\pi-1-A/(4\pi).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $M=\lceil l/\pi\rceil-1$ equal subintervals if $M>0$. On each, say $[r,r+L]$, take $\sin(\pi(x-r)/L)$ extended by zero. Its quotient is at most $(\pi/L)^2<1$ because
+\[
+ \int_0^L w(r+x)\cos(2\pi x/L)\dd x\le0 .
+\]
+Indeed on the first half the symmetrized width $w(r+x)+w(r+L-x)$ is nondecreasing by concavity. The cosine decreases and has zero integral there. Integrating the product of their differences at two points gives the sign. The tests have disjoint interiors, so the same estimates hold on their span. Apply the variational principle on the whole diameter.
+\end{proof}
+
+For $P\ge5000$ we have $D\ge1250$. If $A/D\le3.9$, \eqref{eq:longitudinal} gives
+\begin{equation}\label{eq:lowwidth}
+ \delta\ge D/(40\pi)-1>P/10\,000.
+\end{equation}
+For the other domains we need substantial boundary length from which an inward normal travels at least one unit before leaving the domain.
+
+\begin{lemma}\label{lem:normal}
+Let $A/D>3.9$. At almost every boundary point $b$ let $h(b)$ be the length of the chord from $b$ along the inward normal. If $P\ge5000$, the set where $h(b)\ge1$ has length at least $0.73P$. If $P\ge50\,000$, its length is at least $0.8P$.
+\end{lemma}
+\begin{proof}
+We give the parameters for both estimates, with $D_0$ a lower bound for $D$ and $\eta$ the desired fraction:
+\[
+\begin{array}{c|ccccc}
+ D_0&\epsilon&b_0&H_*&p_*&\eta\\ \hline
+ 1250&0.007&1.14&168&0.15&0.73\\
+ 12\,500&0.003&1.04&400&0.14&0.80
+\end{array}
+\]
+On each graph discard the two end intervals of horizontal length $\epsilon D$ and the points within horizontal distance one of a chosen maximum of its nonnegative height. At any remaining differentiability point the horizontal component of the inward normal points towards that maximum or is zero. Thus during a unit step one stays on the same monotone branch, on the interior side of the starting graph. For $|x'-x|\le1$ either nonnegative height at $x'$ is at least its value at $x$ times $1-1/(\epsilon D)$, by comparison with the chords to the endpoints. If $w(x)\ge b_0$, the vertical clearance to the opposite graph from the original point is therefore at least $(1-1/(\epsilon D))b_0>1$. Such points have $h(b)\ge1$.
+
+Suppose first $H\le H_*$. Put $pD=|\{x:w(x)<b_0\}|$. The normalized length $a(t)=|\{w\ge t\}|/D$ is concave on $[0,\max w]$ by interpolation of intervals. Since $\max w\ge A/D>b_0$, if $p>0$ then $a(t)\le1-pt/b_0$ for $t\ge b_0$, and $\max w\le b_0/p$. Integrating, with the bound one below $b_0$, gives
+\[
+ 3.9<A/D\le b_0(1/p+p)/2 .
+\]
+This forces $p<p_*$. Counting horizontal length on both graphs retains at least $2((1-2\epsilon-p_*)D-2)>\eta(2D+2H_*)\ge\eta P$.
+
+If $H>H_*$, each height in the central interval is at least $\epsilon$ times its maximum, so $w\ge\epsilon H>b_0$. In an end interval each height $u$ is at most $\sqrt{2\epsilon}D$ by the distance to the opposite endpoint of the diameter. In the left interval the decreasing part satisfies $|u'|\le u/(D-x)$ by concavity. Its variation is thus at most $\epsilon\sqrt{2\epsilon}D/(1-\epsilon)$, in addition to at most $\sqrt{2\epsilon}D$ on the increasing part. Reflect for the right interval. If a maximum occurs at $x_0$, the loss of height within one unit to its left is at most
+\[
+ u(x_0)\min(1,1/x_0)\le\sqrt{2Dx_0}\min(1,1/x_0)\le\sqrt{2D}
+\]
+by concavity and the opposite diameter endpoint. The right side is symmetric, and identically zero heights require no variation estimate. The discarded length is at most
+\[
+ 4\left(\epsilon+\frac{\sqrt{2\epsilon}}{1-\epsilon}\right)D+4+4\sqrt{2D} .
+\]
+In the second row this is less than $0.4D\le0.2P$. In the first row it is less than $0.68D$, while horizontal projection retains at least $2(1-2\epsilon)D-4>1.96D$. Thus the retained fraction exceeds $1.96/(1.96+0.68)>0.73$.
+\end{proof}
+
+\section{Reflected waves at large perimeter}\label{sec:long}
+
+We first work on a polygon. All test vectors will be referred to the same cut. At each edge point $b$ we construct a unit vector $v_b$ whose displacement under $V$ is large if the normal chord is long, except for an error of bounded integral. A separate estimate controls the total squared projection of any one vector onto this family.
+
+\subsection{Folding at the tangent}
+Identify a function on the circle with its full Fourier sequence $c$. Write
+\[
+ \Pi c=(c_0/\sqrt2,c_1,c_2,\ldots),\qquad (Rc)_n=c_{-n},\qquad \mathcal F=\Pi(I+R).
+\]
+The unitary map $Uv=v_0+\sqrt2\sum_{n\ge1}v_n\cos(n\theta)$ onto the even subspace of $L^2(d\sigma)$ gives
+\[
+ U\mathcal F c=\frac{c(\theta)+c(-\theta)}{\sqrt2},\qquad UT_0U^{-1}=M_{\cos\theta},
+\]
+where $M$ denotes multiplication. In particular $\|T_0\|=\|B\|=1$ by rotation.
+
+Use coordinates based at $b$ with positive horizontal direction the tangent and positive vertical direction the inward normal. Put
+\[
+ a(t)=\sin^4(2t),\qquad m=\int_0^{\pi/2}a(t)^2\frac{dt}{2\pi}=\frac{35}{512}.
+\]
+The two arcs from $b$ to $(0,h(b))$ lie respectively in $X=(-x,y)$ and $X=(x,y)$ with $x,y\ge0$, by convexity. On the left arc take directions $(-\cos t,-\sin t)$ and on the right $(-\cos t,\sin t)$, $0<t<\pi/2$. On each use density $a(t)/\sqrt m$, zero off that quadrant. Let $c(X)$ be the corresponding density multiplied by $e^{-iX\cdot d(\theta)}$. At $X=0$ both folds $\mathcal F c$ are the same unit vector $v$ given by
+\begin{equation}\label{eq:packet}
+ Uv=p/\sqrt{2m},\qquad p(\theta)=\sin^4(2\theta)\mathbf1_{\cos\theta<0} .
+\end{equation}
+At the other end of the chord the norm of their difference is
+\begin{equation}\label{eq:signal}
+ d_*(h)=2\left(\int_0^{\pi/2}\sin^2(h\sin t)a(t)^2\frac{dt}{2\pi m}\right)^{1/2} .
+\end{equation}
+
+\begin{lemma}\label{lem:signal}
+For $h\ge1$, $d_*(h)\ge0.9$.
+\end{lemma}
+\begin{proof}
+Write $d_*^2=2(1-C_*(h))$ with $C_*$ the average of $\cos(2h\sin t)$ against $a(t)^2dt/(2\pi m)$. In $x=\sin t$ the density is $256x^8(1-x^2)^{7/2}/(2\pi m)$, unimodal with zero endpoints and maximum below $5$ at $x^2=8/15$. Integration by parts gives $|C_*|\le5/h$, sufficient for $h\ge20$.
+
+For $1\le h\le20$ use the upper Taylor polynomial
+\begin{equation}\label{eq:chordpoly}
+ C_*(h)\le\sum_{r=0}^{80}\frac{(-4h^2)^r}{(2r)!}
+             \prod_{j=0}^{r-1}\frac{9+2j}{18+2j} .
+\end{equation}
+The bound follows by successively integrating $1-\cos x\ge0$ twice, alternating upper and lower bounds. The product is the $2r$th moment, by integration by parts. At $h=j/500$, $500\le j\le10\,000$, the largest value of the polynomial occurs at $j=2166$ and is less than $593/1000$. Appendix~\ref{app:checks} gives the integer recurrence for this finite comparison. Since $|C_*'|\le2$, the nearest grid point gives $C_*\le595/1000$ throughout.
+\end{proof}
+
+\subsection{An integrated error independent of perimeter}
+Along either arc, in the local coordinates $X=(X_1,y)$, direct differentiation gives
+\begin{equation}\label{eq:fold}
+ (\mathcal F c)'=-i(X_1'T_0+y'B)\mathcal F c+2iy' B\Pi Rc .
+\end{equation}
+Indeed $\Pi c$ obeys \eqref{eq:jets}, while $\Pi Rc$ uses the reversed vertical displacement and the opposite normal source. The two sources in row zero cancel. In particular the error carries the factor $|y'|$.
+
+Up to conjugation and a constant of modulus one, the coefficients of interest on either arc are
+\[
+ c_{-n}=\frac1{2\pi\sqrt m}\int_0^{\pi/2}\sin^4(2t)
+          \exp(-ix\cos t+iy\sin t+int)\dd t,\qquad n\ge0 .
+\]
+Deform the path first along $\sin t=u e^{i\pi/6}$, $0\le u\le1$, then along $\cos t=u e^{-i\pi/6}$, $1\ge u\ge0$. Use the branches in $0\le\re t\le\pi/2$, $\im t\ge0$. They meet since the two prescribed squares sum to one at $u=1$, and the integrand is entire. On the first piece
+\[
+ |\cos t|^4=1-u^2+u^4\le1,\qquad
+ -\im\cos t\ge\sqrt3\,u^2/4,\qquad \im\sin t=u/2 .
+\]
+The middle bound follows by taking the imaginary part of $\cos^2 t$. The other piece interchanges the two decay bounds. On both, $|\sin^4(2t)\dd t|\le16u^4|du|$ and $\sinh(\im t)\ge u/2$. With $\rho=\im t$, the sequence $e^{-n\rho}$ for $n\ge0$ weighted by $1/\sqrt2$ at zero has norm $\sqrt{\coth(\rho)/2}\le1.06/\sqrt u$.
+
+Set $r=|X|$, $l_u=\sqrt3\,u^2/4$, $q_u=u/2$. The sum $e^{-l_u x-q_u y}+e^{-q_u x-l_u y}$ is convex at fixed $x+y$, hence at most $e^{-l_u r}+e^{-q_u r}$ since $x+y\ge r$. The norm triangle inequality gives the radial bound
+\[
+ 2\|\Pi Rc(X)\|\le K_0(r):=\frac{32(1.06)}{2\pi\sqrt m}
+    \int_0^1 u^{7/2}(e^{-l_u r}+e^{-q_u r})\dd u .
+\]
+In particular, by radial integration,
+\begin{equation}\label{eq:radial}
+ 2\int_{\R^2}K_0(|X|)\dd X
+ =4\pi\frac{32(1.06)}{2\pi\sqrt m}\left(\frac{32}3+\frac85\right)<3200 .
+\end{equation}
+
+Let $W_b$ be positive transport from the fixed cut to $b$, $\beta$ the tangent angle there, and $v_b=W_b^*D_\beta v$. Transport once around starting at $b$ is $W_bVW_b^*$. The relative terminal transport along the two arcs is this operator or its inverse, with the same displacement norm. Variation of constants in \eqref{eq:fold} and the triangle inequality yield
+\begin{align}
+ \|(I-V)v_b\|&\ge d_*(h(b))-E_b,\label{eq:displacement}\\
+ E_b&=\int_{\partial\Omega}K_0(|z-b|)\,|\det(T_b,T_z)|\dd l_z,\qquad
+ \int_{\partial\Omega} E_b\dd l_b<3200 .\label{eq:error}
+\end{align}
+Here $T_b,T_z$ are unit tangents, so the determinant in absolute value is precisely $|y'|$. To prove the last inequality, use that it is also the absolute Jacobian of $(b,z)\mapsto z-b$. On each pair of nonparallel edges this is an ordinary linear change of variables; parallel pairs contribute zero. Almost every difference has at most two preimages. Indeed, taking the nonzero difference horizontal, the two points must be endpoints of a horizontal slice unless the direction is parallel to an edge. Slice length is concave, so any level below its maximum occurs at most twice. Maximal chord vectors belong to the boundary of the convex difference body $\overline\Omega-\overline\Omega$, a null set. This proves \eqref{eq:error} by \eqref{eq:radial}.
+
+\subsection{A bound on repeated projections}
+\begin{lemma}\label{lem:bessel}
+The vectors based at the common cut satisfy
+\begin{equation}\label{eq:bessel}
+ \int_{\partial\Omega}|\ip{w}{v_b}|^2\dd l_b\le530\|w\|^2\qquad(w\in\HH).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cosine realization and let $\mathcal H_c$ be the circle multiplier $-i\operatorname{sgn}(n)$, zero on constants. Set $q=p/\sin\theta$ with continuous values at the zeros and
+\[
+ G=iM_q\mathcal H_c M_p/(2m)
+\]
+on even functions. This operator preserves evenness. On cosine polynomials, $\mathcal H_c\cos(n\theta)=\sin(n\theta)$ for $n\ge1$, whence
+\[
+ [M_{\cos\theta},\mathcal H_c]f=-\sin\theta\int f\dd\sigma
+\]
+for even $f$ by density. It follows from \eqref{eq:packet} that $i[T_0,G]w=\ip{w}{v}v$, identifying the two spaces. This also holds for the self-adjoint part of $G$, which we may take throughout.
+
+Let $L$ be the multiplier $|n|$ on the full circle. For real $f\in H^2$ we have
+\begin{equation}\label{eq:comm}
+ \|[L,M_f]\|\le\|f'\|_\infty+
+ \sqrt{\big(\|f'\|_2\|f''\|_2+2\|f'\|_2^2\big)/6} .
+\end{equation}
+Split into nonnegative and negative indices. The diagonal blocks are compressions of multiplication by $\pm f'/i$. The off-diagonal block from negative to nonnegative indices has squared Hilbert--Schmidt norm
+\[
+ \sum_{k\ge1}|\widehat f(k)|^2\sum_{j=1}^k(k-2j)^2
+ =\sum_{k\ge1}|\widehat f(k)|^2(k^3+2k)/3 .
+\]
+Use $k\le k^2$, reality, Parseval and Cauchy--Schwarz. The other block is minus the adjoint, giving \eqref{eq:comm} first on polynomials and then by $H^2$ approximation.
+
+With normalized circle measure the needed data are
+\begin{equation}\label{eq:trig}
+ \begin{array}{c|cccc}
+   &\|f\|_\infty\le&\|f'\|_\infty\le&\|f'\|_2^2&\|f''\|_2^2\\ \hline
+ p&1&2.60&5/4&32\\
+ q&1.47&3.73&41/16&941/16
+ \end{array}
+\end{equation}
+On the supporting half circle these functions are $16\sin^j\theta\cos^4\theta$ with $j=4,3$, respectively; both vanish to sufficient order at the ends. Appendix~\ref{app:checks} gives the polynomial computations. Since $L$ commutes with $\mathcal H_c$, \eqref{eq:comm} gives
+\[
+ \|G\|\le\frac{1.47}{2m},\qquad
+ \|[L,G]\|\le\frac{(2.60+1.22)1.47+3.73+1.71}{2m} .
+\]
+On the even subspace $L$ is the generator of $D_\beta=e^{-i\beta L}$. Thus $G_\beta=D_\beta GD_\beta^*$ is Lipschitz in operator norm with constant $\|[L,G]\|$, by integrating the derivative on the generator domain and using density.
+
+On each edge $(W_b^*G_\beta W_b)'$ is the operator $w\mapsto\ip{w}{v_b}v_b$ by the commutator identity. Across the vertices the total norm of the jumps is at most $2\pi\|[L,G]\|$, since a convex polygon turns through $2\pi$. Telescoping bounds the norm of the integrated operator by $2\|G\|+2\pi\|[L,G]\|<530$.
+\end{proof}
+
+\subsection{Proof of the large-perimeter estimates}
+In the case $A/D>3.9$ and $P\ge50\,000$, Lemmas~\ref{lem:normal} and~\ref{lem:signal} give $d_*(h)\ge0.9$ on length at least $0.8P$. There \eqref{eq:displacement} implies $\|(I-V)v_b\|^2\ge0.81-1.8E_b$, by the tangent bound for the squared positive part. Summing \eqref{eq:bessel} for $w=(I-V)^*e_j$ and using \eqref{eq:error} yields
+\[
+ 530\|I-V\|_{\HS}^2\ge\int\|(I-V)v_b\|^2\dd l_b\ge0.648P-5760 .
+\]
+By \eqref{eq:phase} this gives $\delta\ge P/10\,000$, since $(0.648-5760/50\,000)/(1590\pi)>1/10\,000$.
+
+For $P\ge5000$ use the fraction $0.73$ before squaring:
+\[
+ 0.657-3200/P\le\frac1P\int\|(I-V)v_b\|\dd l_b
+ \le\min\left\{\|I-V\|,\sqrt{530/P}\,\|I-V\|_{\HS}\right\} .
+\]
+The operator norm is bounded by the trace norm. Thus \eqref{eq:phase} gives $\delta\ge1/400$ starting at $5000$, and $\delta\ge P/50\,000$ starting at $10\,000$, since
+\[
+ \frac{0.657-3200/5000}{2\pi}>\frac1{400},\qquad
+ \frac{(0.657-3200/10\,000)^2}{1590\pi}>\frac1{50\,000} .
+\]
+
+For a general convex domain inscribe polygons at equal arclength intervals of mesh tending to zero. Parametrized on the original interval, they converge uniformly, and their velocities are interval averages of the original velocity, converging in $L^1$ by continuous approximation. Areas, diameters and perimeters converge. The propagators converge uniformly in operator norm for bounded $\kappa$ by variation of constants. The commutator formula preceding \eqref{eq:area-law} then gives trace-norm convergence of $V-I$ by integration in $\kappa$, since the fixed rank-two coefficients converge in $L^1$. The formula is unchanged by piecewise linear reparametrization. If the limiting perimeter is exactly a threshold, dilate the polygons by factors tending to one to meet that threshold. When $A/D>3.9$ the approximants eventually satisfy the same strict inequality. We pass only the transport bounds to the limit and apply \eqref{eq:phase} on the original domain. Together with \eqref{eq:lowwidth} this proves \eqref{eq:large}, without any assumption of domain monotonicity for the Neumann spectrum.
+
+\section{Small surplus and complex directions}\label{sec:complex}
+
+It remains to show $\delta>10^{-36}$ for $11<P<5000$. Suppose to the contrary that
+\begin{equation}\label{eq:contradiction}
+ 11<P<5000,\qquad 0<\delta\le10^{-36} .
+\end{equation}
+Positivity is already known from Proposition~\ref{prop:phase}. Set $\mathsf H=(V-V^*)/(2i)$. Under \eqref{eq:contradiction},
+\begin{equation}\label{eq:sector}
+ \mathsf H\ge0,\qquad \tr\mathsf H\le2\pi\delta,\qquad
+ \|(V^*-I)v\|^2\le2\tan(\pi\delta)\ip{\mathsf Hv}{v} .
+\end{equation}
+Off the spectrum, \eqref{eq:phase-sum} puts every argument in $[0,2\pi\delta]$. Use $\sin\phi\le\phi$ and $2(1-\cos\phi)=2\sin\phi\tan(\phi/2)$. At a resonance apply these bounds at frequencies tending to one from below, with the corresponding surpluses tending to $\delta$, and use trace-norm continuity.
+
+\subsection{A quadratic form on waves}
+For a smooth solution of $-\Delta u=u$ define
+\begin{align*}
+ g&=\partial_\nu u,\qquad q(u)=\int_\Omega(|\nabla u|^2-|u|^2)\dd X=\int_{\partial\Omega}g\bar u\dd l,\\
+ D_u(l)&=-\frac i{\sqrt2}\int_0^l g(r)W(r)^*e_0\dd r,\qquad
+ \mathcal A(R)=\im\int_0^P\ip{R'}{R}\dd l,\\
+ K(u)&=q(u)/2+\mathcal A(D_u) .
+\end{align*}
+Here $\mathcal A$ is defined on absolutely continuous Hilbert space paths. If $u$ is a real-direction superposition with initial jet $v$, \eqref{eq:jets} gives $D_u=W^*Y-v$ and $D_u(P)=(V^*-I)v$. Thus
+\[
+ \im\int\ip{D_u'}{D_u+v}=-q(u)/2,\qquad K(u)=\ip{\mathsf Hv}{v} .
+\]
+For $\zeta\in\HH$ introduce the translated form
+\[
+ K_\zeta(u)=K(u)-\im\ip{D_u(P)}{(I+V^*)\zeta}+\ip{\mathsf H\zeta}{\zeta} .
+\]
+On superpositions it equals $\ip{\mathsf H(v+\zeta)}{v+\zeta}$ because $(I+V)(V^*-I)=V^*-V$. By \eqref{eq:sector},
+\begin{equation}\label{eq:translate}
+ \begin{aligned}
+ K_\zeta(u)&\ge0,\qquad
+ |\sqrt{K_\zeta(u)}-\sqrt{K(u)}|\le\sqrt{2\pi\delta}\,\|\zeta\|,\\
+ \|D_u(P)+(V^*-I)\zeta\|^2&\le2\tan(\pi\delta)K_\zeta(u) .
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:analytic}
+For $z\in\C$ put $u_z(X)=\exp(i(X_1\cos z+X_2\sin z))$. Inequalities \eqref{eq:translate} hold for every scalar multiple of $u_z$. Moreover $K(z):=K(u_z)$ is nonnegative, $2\pi$-periodic, and
+\begin{equation}\label{eq:mean}
+ \log(K(z)+\varepsilon)\ \text{is subharmonic for }\varepsilon>0,\qquad
+ \int_0^{2\pi}K(\theta)\dd\sigma(\theta)\le 2\pi\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the exponential in a Laurent series in $e^{iz}$. Truncation to $|n|\le N$ is a superposition of waves with real directions: each coefficient is the corresponding Fourier integral on the real circle. The series converges in $C^1(\overline\Omega)$ locally uniformly in $z$, by absolute convergence of the two exponential series and their derivatives. This suffices to pass to the limit in every term of \eqref{eq:translate}; a single complex wave need not have a square-summable jet.
+
+For the truncation the regularized expression inside the logarithm is the squared norm of the holomorphic vector $(\mathsf H^{1/2}v_N(z),\sqrt\varepsilon)$, with $v_N$ its initial jet. Projecting on the unit vector in its direction at the center of a disk and using the scalar logarithmic mean inequality proves subharmonicity. The locally uniform limit preserves the mean inequality. For the real-edge integral, the map $J_0$ from angular densities to initial jets is a contraction: shift the angle by $\pi$ for the sign of the phase, multiply by the unit phase at the cut, then apply $\Pi$. By Parseval the integral for the truncation sums the diagonal entries of $J_0^*\mathsf H J_0$ in the angular Fourier basis for $|n|\le N$. This is at most $\tr\mathsf H$ since $J_0J_0^*\le I$. Passage to the limit proves \eqref{eq:mean}.
+\end{proof}
+
+\subsection{Reflection of a decaying wave}
+Take coordinates with a support line $y=0$, $\Omega$ in $y\ge0$, and put
+\[
+ u=e^{ipx-by},\qquad b>0,\qquad p=\sqrt{1+b^2},\qquad a=p-b=\frac1{p+b} .
+\]
+This is a complex-direction wave. We may use any such frame, since rotations conjugate the transport by $D_\beta$ fixing $e_0$, and translations multiply the wave by a scalar. Keep the same cut. The geometric sequence with the decaying root $a$ is
+\[
+ Z=u(1/\sqrt2,-a,a^2,-a^3,\ldots),\qquad U=W^*Z .
+\]
+The normal derivative is $g=(ip y'+b x')u$. Using $a+a^{-1}=2p$ and $1-a^2=2ba$, the row equations give
+\[
+ Z'=-i(x'T_0-y'B)Z+ig e_0/\sqrt2,\qquad U'=-D_u'+2iy'W^*BZ .
+\]
+Direct summation yields
+\begin{equation}\label{eq:geometric}
+ \|Z\|^2=\frac{p}{2b}|u|^2,\qquad
+ \|BZ\|^2=\frac{ap}{2}|u|^2,\qquad \ip{BZ}{Z}=0 .
+\end{equation}
+Indeed $\|BZ/u\|^2=a^2/2+\sum_{j\ge1}b^2a^{2j}$, and $Z/u$ is real while $B$ is purely imaginary and self-adjoint.
+
+\begin{lemma}\label{lem:energy}
+Let $\zeta=Z(0)$, $F(b)=4ap/(\pi b^2)$ and $e_*=10^{-6}$. Under \eqref{eq:contradiction}, for $0.06\le b\le1.75$,
+\begin{equation}\label{eq:energy}
+ \begin{aligned}
+ |K_\zeta(u)-q(u)|&\le F(b)+e_*(1+K_\zeta(u)),\\
+ |K(u)-K_\zeta(u)|&\le 2e_*(1+K_\zeta(u)).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The curve $R=D_u+U-\zeta$ starts at zero and has derivative $2iy'W^*BZ$. Its length $L$ satisfies
+\begin{equation}\label{eq:length}
+ L\le4\sqrt{ap/2}/b,\qquad L^2/(2\pi)\le F(b) .
+\end{equation}
+Indeed the height is monotone on the two arcs between the extreme faces, so $\int e^{-by}|dy|\le2/b$. The crucial identity is
+\begin{equation}\label{eq:signed}
+ \mathcal A(R)=K_\zeta(u)-q(u) .
+\end{equation}
+By \eqref{eq:geometric}, $\mathcal A(U)=q(u)/2$ and $\im\int\ip{D_u'}{U}=-q(u)/2$. Integrating the other cross term by parts and using $U(P)=V^*\zeta$ gives
+\[
+ \mathcal A(D_u+U)=\mathcal A(D_u)-q(u)/2-\im\ip{D_u(P)}{V^*\zeta} .
+\]
+Subtracting $\zeta$ contributes $-\im\ip{D_u(P)+(V^*-I)\zeta}{\zeta}$, which proves \eqref{eq:signed}.
+
+Close $R$ by the segment to zero. This segment contributes zero signed area, but its length must be included. For a closed path of length $l_0$, arclength parametrization, subtraction of its mean, Cauchy--Schwarz and periodic Wirtinger in each coordinate give $|\mathcal A|\le l_0^2/(2\pi)$. Hence \eqref{eq:translate} implies
+\[
+ |K_\zeta-q|\le\frac{(L+\sqrt{2\tan(\pi\delta) K_\zeta})^2}{2\pi} .
+\]
+In the indicated range $L<67$ by \eqref{eq:length}, $\|\zeta\|^2<12$ since $p/b$ decreases, and $2\pi\delta,2\tan(\pi\delta)<10^{-18}$. Expand the square and use $2\sqrt x\le1+x$ for the first estimate. For the second, the difference of square roots in \eqref{eq:translate} is at most $\sqrt{12\cdot10^{-18}}<e_*/2$.
+\end{proof}
+
+\section{Selecting a support and a decay rate}\label{sec:choice}
+
+For each inward unit direction measure height $y$ from the corresponding support line, and define
+\[
+ Q(b)=\max_{\text{directions}}2b^2\int_\Omega e^{-2by}\dd X .
+\]
+The quantity being maximized is exactly $q(u)$ for the wave of Section~\ref{sec:complex}. Continuity of the support function and compactness of the direction circle give attainment and continuity in $b$. This optimization on one domain selects a test; no constant will depend on a minimum over domains.
+
+Write $W_0$ for minimum width. We have
+\begin{equation}\label{eq:width}
+ D\le P/2<2500,\qquad DW_0/2\le A\le DW_0 .
+\end{equation}
+The two triangles on a diameter with vertices at the extreme transverse heights give area $DH/2$. A rectangle in the direction of minimum width gives the upper bound.
+
+\subsection{Excluding very small width}
+Under \eqref{eq:contradiction} necessarily $W_0>2$. Otherwise $A\le2D$. For $D\le6$ use $\delta\ge1-6/(2\pi)$, and for $D\ge7$ use \eqref{eq:longitudinal} to get $\delta\ge D/(2\pi)-1$. For $6<D<7$ take two end intervals along the diameter of length $l=D/2>3$. On each use $1-t^2$, continued by zero past the midpoint, where $t$ is distance along the diameter from that endpoint divided by $l$. The width is a nonnegative concave weight $f_0(t)$, so $f_0(t)/t$ is nonincreasing. The polynomial
+\[
+ 4t^2-6(1-t^2)^2
+\]
+changes sign once from minus to plus on $[0,1]$ and integrates to zero against $t\dd t$. Subtract the value of $f_0(t)/t$ at the sign change to see that the integral against $f_0(t)\dd t$ is nonpositive. Each quotient is therefore at most $6/l^2<1$. Disjoint interiors give $\delta\ge2-7/(2\pi)$. All three cases contradict \eqref{eq:contradiction}.
+
+\subsection{The two opposite supports}
+Put $z_0=bW_0$. We claim
+\begin{equation}\label{eq:tent}
+ Q(b)\ge\frac{2A}{W_0^2}(1-e^{-z_0})^2
+       \ge bD\frac{(1-e^{-z_0})^2}{z_0} .
+\end{equation}
+Average the energies from the opposite supports of minimum width. This symmetrizes the concave slice length on $[0,W_0]$, preserving its integral $A$. Compare with the symmetric tent of integral $A$ and peak $2A/W_0$. On the first half the symmetrized length divided by height is nonincreasing, so its difference from the tent changes sign at most once, from positive to negative, and has integral zero there. Pairing with the decreasing weight $e^{-2by}+e^{-2b(W_0-y)}$ gives a nonnegative integral. The tent is $4A/W_0^2$ times the convolution of two indicators of $[0,W_0/2]$. Its Laplace integral times $2b^2$ is $2b^2(4A/W_0^2)((1-e^{-z_0})/(2b))^2$. Now use \eqref{eq:width}.
+
+Choose $b\in(0.06,1)$ such that
+\begin{equation}\label{eq:root}
+ Q(b)=\tfrac{21}{20} F(b)=:Q,\qquad F(b)=\frac4{\pi b^2}\frac{p}{p+b},\qquad p=\sqrt{1+b^2} .
+\end{equation}
+To see existence, $Q(b)\le2500b$ by bounding each slice length by $D$. The right side of the equation exceeds $0.77/b^2$ throughout the interval since $p/(p+b)$ decreases. Thus it exceeds $Q(b)$ at $0.06$. At $1$ it is below $0.8$. If $W_0\ge2.5$, \eqref{eq:tent} gives $Q(1)\ge(1-e^{-2.5})^2>0.8$ since $D\ge W_0$. If $2<W_0<2.5$, then $D\ge P/4>2.75$ and $Q(1)\ge1.1(1-e^{-2})^2>0.8$. This proves the assertion by continuity. For this choice we have
+\begin{equation}\label{eq:narrow}
+ bW_0\le5.2,\quad b\ge0.13\quad\Longrightarrow\quad D\le5.26Q/b .
+\end{equation}
+Indeed $(1-e^{-z_0})^2/z_0$ has minimum on $[0.26,5.2]$ at an endpoint by the sign of $1+2z_0-e^{z_0}$, and both endpoint values exceed $1/5.26$.
+
+\subsection{Controlling the length in a range of normal angles}
+Let $\nu$ be the pushforward of arclength by the outward normal angle, extended periodically to $\R$. Each face gives an atom of its length. The tangent angle has a nondecreasing lift of increment $2\pi$ around the curve. For clarity, inscribe the polygons used at the end of Section~\ref{sec:long}. Their velocities converge almost everywhere to the unit tangent by differentiation of integrals. Lift their tangent angles monotonically, starting in a fixed period, and extend by adding $2\pi$ each circuit. Diagonal extraction at rational parameters gives a monotone limit at its continuity points, whose directions agree almost everywhere with the tangent. Thus any interval of angles shorter than a period selects an arc up to null sets, including the specified endpoint faces. The polygonal normal measures converge weakly on the circle by testing the directions against continuous functions with the speed as weight.
+
+\begin{lemma}\label{lem:packing}
+If $bW_0>5.2$, every closed interval of angular length $w$ has $\nu$-mass at most $m$, where
+\begin{equation}\label{eq:packing}
+ w=2\arctan(0.627/Q),\qquad m=\frac{1.1}{b\sin(w/2)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The arc has tangents in a cone of aperture $w<\pi$; projection on its central direction bounds the chord below by arc length times $\cos(w/2)$. If the length were greater than $m$, continuity of the distance from the starting point would give a subarc with chord length
+\[
+ l=m\cos(w/2)=\frac{1.1}{b\tan(w/2)} .
+\]
+Let $h$ be the distance from this chord to the parallel support on the arc side. Then $h\le(l/2)\tan(w/2)$. In fact a nonsupport chord separates the two arcs, so the extreme point on this side lies on the subarc. The two successive secants through it belong to the tangent cone by integration. The triangle angle at the extreme is therefore at least $\pi-w$. At distance $h>0$ the angle subtended by a segment of length $l$ is at most $2\arctan(l/(2h))$, its value on the perpendicular bisector (differentiate along the parallel line). For a support chord the chosen subarc lies on the face: the tangents spanning less than $\pi$ cannot traverse the complementary arc and return along the supporting line in the opposite direction. Then $h=0$.
+
+Measure height from this support. If $H_0$ is the width in the same orientation, the slice lengths dominate the tent through $(0,0),(h,l),(H_0,0)$, with the limiting meaning at $h=0$. This uses both triangles incident to the chord. For fixed $l,H_0$ its integral against $e^{-2by}$ decreases with $h$: the superlevel interval at fraction $v$ of the peak has fixed length $(1-v)H_0$ and left endpoint $vh$. At fixed $l,h$ increasing $H_0$ only enlarges the tent. Since $2bh\le1.1$ and $2bH_0\ge2bW_0>10.4$, integration of the two linear pieces gives
+\[
+ Q\ge bl\left(\frac{1-e^{-1.1}}{1.1}
+        -\frac{e^{-1.1}-e^{-10.4}}{10.4-1.1}\right)
+   >\frac{0.627}{\tan(w/2)}=Q .
+\]
+The strict comparison follows already by dropping the positive $e^{-10.4}$ term. This contradiction proves the lemma.
+\end{proof}
+
+\section{Propagation across a strip}\label{sec:strip}
+
+Rotate and translate so that a maximizing wave in \eqref{eq:root} is $u_{it}$, $t=\arsinh b$, with the origin on the corresponding supporting face, not necessarily at the cut. Use this origin for all directions in Lemma~\ref{lem:analytic}. Define
+\[
+ h(x)=\max_{X\in\overline\Omega}(X_1\sin x-X_2\cos x),\qquad
+ T=3t/2,\qquad B_1=\sinh T .
+\]
+Thus $h\ge0$, $h(0)=0$, and $h$ is the support function in outward directions $(\sin x,-\cos x)$. We have $0.8b\le t\le b$ by concavity of $\arsinh$ on $[0,1]$ and $\sinh(0.8)<1$. Also
+\[
+ \frac{B_1}{b}=\frac{2p+1}{\sqrt{2p+2}}<1.75 .
+\]
+We shall compare the following two estimates with the small real-direction mean:
+\begin{equation}\label{eq:edges}
+ K(it)\ge0.047Q,\qquad K(x+iT)\le4.1Q\exp(2B_1h(x)) .
+\end{equation}
+In fact $q(u_{it})=Q$. The modulus of $u_{x+iT}$ on its own support is $e^{B_1h(x)}$. Dividing by this factor gives a wave, up to constant phase, of decay $B_1$ and energy at most $(B_1/b)^2Q$, because the exponential weight decreases with the decay rate. For both waves $F\le20Q/21$ by monotonicity. To see the numerical margins, \eqref{eq:energy} bounds $K_\zeta$ between $(q-F-e_*)/(1+e_*)$ and $(q+F+e_*)/(1-e_*)$. Apply the second line of \eqref{eq:energy} with $Q>0.77$ to obtain \eqref{eq:edges}.
+
+\subsection{The strip inequality}
+The lower and upper boundary densities of harmonic measure at $it$ in $0<\im z<T$ are respectively
+\begin{equation}\label{eq:poisson}
+ k_0(x)=\frac{\sin(2\pi/3)}{2T(\cosh(\pi x/T)+1/2)},\qquad
+ k(x)=\frac{\sin(2\pi/3)}{2T(\cosh(\pi x/T)-1/2)} .
+\end{equation}
+Indeed $z\mapsto e^{\pi z/T}$ maps the strip onto the upper half-plane, sending $it$ to $z_*=e^{2\pi i/3}$. The map $\xi\mapsto(\xi-z_*)/(\xi-\bar z_*)$ sends this point to the center of the disk. Pulling back uniform circle measure gives $\im(z_*)\dd\xi/(\pi|\xi-z_*|^2)$ on the real line and then \eqref{eq:poisson} on the two edges. The masses are $1/3,2/3$ by integration. The disk mean inequality applies to $\log(K+\varepsilon)$; periodicity bounds it on the closed strip for fixed $\varepsilon>0$, so the two points corresponding to infinity have no effect in the radial limit.
+
+The $2\pi$-periodization of $k_0$ is at most $0.20/t$. On $[-\pi,\pi]$ the central translate is bounded by $0.193/t$. Using $1/\cosh u\le2e^{-|u|}$ for all the others gives a sum at most $(4/(3t))r/(1-r)$, $r=e^{-\pi^2/1.5}$, since $T\le1.5$. By \eqref{eq:mean},
+\[
+ \int_\R 3k_0(x) K(x)\dd x\le 3(0.20/t)(2\pi)^2\delta<24\delta/t .
+\]
+Apply Jensen's inequality on the lower edge with probability density $3k_0$. On the upper edge use \eqref{eq:edges}, replacing $4.1Q$ by $4.1Q+\varepsilon$ since $h\ge0$. Letting $\varepsilon\downarrow0$ gives
+\begin{equation}\label{eq:strip}
+ \begin{aligned}
+ 0.047Q&\le(24\delta/t)^{1/3}(4.1Q)^{2/3}\exp(E/3),\\
+ E&=6B_1\int_0^\infty k(x)S_h(x)\dd x,\qquad S_h(x)=h(x)+h(-x) .
+ \end{aligned}
+\end{equation}
+We will prove
+\begin{equation}\label{eq:E}
+ E<68\quad(0.06\le b\le0.3),\qquad E<60\quad(0.3\le b\le1) .
+\end{equation}
+The difficulty is to limit growth near a long supporting face without assuming a bound on the aspect ratio.
+
+\subsection{An integrated kernel}
+For $y\ge0$, put $v=e^{-\pi y/T}$. Then
+\begin{equation}\label{eq:J}
+ J(y):=\int_y^\infty (x-y)k(x)\dd x
+ =\frac{T}{\pi^2}\sum_{n\ge1}\frac{\sin(n\pi/3)}{n^2}v^n
+ \le t f(v),
+\end{equation}
+where
+\[
+ f(v)=\min\{0.156v,\ 0.132v+0.033v^2\} .
+\]
+For the identity, sum the geometric series of sines in \eqref{eq:poisson} for $x>0$. The terms are absolutely integrable in sum after multiplication by $x-y$ on $x\ge y$. To get the first bound keep terms through $8$, then pair each negative term with the smaller positive one three places later. Dividing the resulting upper polynomial by $v\sqrt3/2$ gives
+\[
+ f_8(v)=1+v/4-v^3/16-v^4/25+v^6/49+v^7/64 .
+\]
+It is increasing on $[0,1]$. Indeed if $f_8'(v)=\sum a_j v^j$, then in the basis $\binom6i v^i(1-v)^{6-i}$ the coefficients are $\sum_{j\le i}a_j\binom ij/\binom6j$, by expanding $(v+1-v)^{6-j}$. The least of these seven numbers is $641/9800>0$. Thus $3\sqrt3 f_8(1)/(4\pi^2)<0.156$ suffices. For the second bound keep only terms $1,2$ and use the same pairing thereafter, with $3\sqrt3/(4\pi^2)<0.132$.
+
+\subsection{Two bounds for the support function}
+First, $S_h(x)\le Dx$ for $x\ge0$. For $0\le x\le\pi/2$ the horizontal terms sum to at most $D\sin x$ and the vertical terms are nonpositive. For $\pi/2\le x\le2$ use $D(1+2(x-\pi/2))\le Dx$, and beyond $2$ use $2D$. In particular
+\begin{equation}\label{eq:diamJ}
+ \int_0^\infty kS_h\le D J(0)\le0.156tD .
+\end{equation}
+
+Second, express the normal measure $\nu$ in the angle coordinate of $h$. In distributions $h''+h=\nu$. For a polygon $h$ is sinusoidal between face normals, and at each such normal its derivative jumps by the edge length. The identity passes to the limit since inscribed polygons have uniformly convergent support functions and weakly convergent normal measures as shown in Section~\ref{sec:choice}. Testing $h''=\nu-h\dd x$ against the triangular weight $(x-|u|)_+$ in variable $u$, by smoothing the weight if necessary, gives
+\begin{equation}\label{eq:support}
+ S_h(x)\le \int_{[-x,x]}(x-|u|)\dd\nu(u)=\int_0^x M(y)\dd y,
+ \qquad M(y)=\nu([-y,y]) .
+\end{equation}
+Here $h(0)=0$ and $h\ge0$. In particular an atom at the origin is counted once. A step $\mathbf1_{y>v}$ on the right contributes exactly $J(v)$ after integration against $k(x)$.
+
+Suppose $bW_0>5.2$. Covering $[-y,y]$ by intervals of length at most $w$ gives $M(y)\le m\lceil2y/w\rceil$ for $y>0$ by Lemma~\ref{lem:packing}. With $R=e^{-\pi w/(2T)}$ we obtain
+\begin{equation}\label{eq:M2}
+ \int_0^\infty k S_h\le m\sum_{j\ge0}J(jw/2)\le tM_2,\qquad
+ M_2=m\left(\frac{0.132}{1-R}+\frac{0.033}{1-R^2}-0.009\right) .
+\end{equation}
+We used $f(1)=0.156$ for the first term and the quadratic bound thereafter.
+
+There is a further saving if the first few angular intervals already account for most of the visible side. Set
+\[
+ r_0=0.36,\qquad L_0=\frac{2500}{1-r_0^2/2},\qquad
+ n=\lfloor L_0/m\rfloor,\qquad v_0=e^{-\pi^2/T} .
+\]
+For $0<y\le r_0$, $M(y)\le L_0$ since the selected arc projects horizontally at speed at least $\cos r_0\ge1-r_0^2/2$ and total projection at most $D$. Also $M(y)\le5000\lceil y/\pi\rceil$ almost everywhere by periodicity; at a whole period a closed interval could repeat an endpoint atom. Consequently an almost everywhere majorant of $M(y)$ is
+\[
+ \min\{L_0,m\lceil2y/w\rceil\}+(5000-L_0)\mathbf1_{y>r_0}
+       +5000\sum_{j\ge1}\mathbf1_{y>j\pi} .
+\]
+Indeed up to $r_0$ both bounds in the minimum hold, and beyond $r_0$ either the packing bound holds unchanged or the extra terms restore the periodic bound. Thus $\int_0^\infty k S_h\le t M_1$ with
+\begin{equation}\label{eq:M1}
+ \begin{aligned}
+ M_1={}&m\sum_{j=0}^{n-1}f(R^j)+(L_0-nm)f(R^n)\\
+       &+(5000-L_0)f(e^{-\pi r_0/T})+0.156\cdot5000\,\frac{v_0}{1-v_0} .
+ \end{aligned}
+\end{equation}
+The first line remains nondecreasing in $m$ across jumps of the floor. It is the sum of the successive increments of $\min(L_0,jm)$ multiplied by the decreasing weights $f(R^j)$ starting at $j=0$ for the first increment. Summation by parts proves the monotonicity.
+
+\subsection{A scalar enclosure for the exponent}\label{sec:grid}
+Combine \eqref{eq:narrow}, \eqref{eq:diamJ}, \eqref{eq:M2} and \eqref{eq:M1}. The integral in \eqref{eq:strip} is at most $t M_*$, where we may take the larger of
+\begin{equation}\label{eq:Mstar}
+ 0.156\,D_{\rm small},\qquad
+ \min\{0.156\cdot2500,\ M_1,\ M_2\},\qquad
+ D_{\rm small}=\begin{cases}
+ 2500& b<0.13,\\
+ \min(2500,5.26Q/b)& b\ge0.13 .
+ \end{cases}
+\end{equation}
+The first entry covers $bW_0\le5.2$, the second $bW_0>5.2$. We give the finite rational calculation for \eqref{eq:E}. Each row of the table uses closed cells $[l,u]$ partitioning the indicated interval. The last column bounds the cell enclosures strictly from above.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Interval & Step & Cells & Maximizing $l$ & Upper bound\\
+\midrule
+$[0.06,0.12]$ & $0.001$ & 60 & $0.119$ & $50.818$\\
+$[0.12,0.21]$ & $0.0001$ & 900 & $0.1654$ & $67.650$\\
+$[0.21,0.30]$ & $0.001$ & 90 & $0.210$ & $58.031$\\
+$[0.30,1]$ & $0.001$ & 700 & $0.300$ & $26.961$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are full instructions to reproduce the table. Write $[x]_+$ and $[x]_-$ for rounding up and down to $10^{-13}\Z$ respectively. For a square root use $s_+(x)=10^{-13}(1+\lfloor\sqrt{\lfloor10^{26}x\rfloor}\rfloor)$. Set $\pi_-=3.14159$. On each cell compute
+\begin{align*}
+ T_+&=1.5u,\qquad p_+=s_+(1+l^2),\qquad
+ Q_+=\left[\frac{21}{20}\frac{4p_+}{\pi_- l^2(p_++l)}\right]_+,\\
+ d_+&=s_+\big(1+(Q_+/0.627)^2\big),\qquad
+ w_-=[2/d_+]_-,\qquad m_+=[1.1d_+/l]_+ .
+\end{align*}
+Here $t\le b$ and the right side of \eqref{eq:root} decreases with $b$. In the second width case, $1/d_+\le\sin(w/2)\le w/2$ by \eqref{eq:packing}. For $x\ge0$ start at $a=1$ and set $a\leftarrow1+[ax/j]_-$ for $j=32,31,\ldots,1$ in that order. Write $\mathcal E(x)=[1/a]_+$ for the result after reciprocation. This bounds $e^{-x}$ above by a reciprocal lower Taylor sum. Use
+\[
+ R_+=\mathcal E([\pi_- w_-/(2T_+)]_-),\quad
+ v_+=\mathcal E(\pi_-^2/T_+),\quad r_+=\mathcal E(\pi_- r_0/T_+) .
+\]
+Compute \eqref{eq:M2} and \eqref{eq:M1} with $m_+,R_+,v_+,r_+$ replacing $m,R,v_0,e^{-\pi r_0/T}$, using $n=\lfloor L_0/m_+\rfloor$. Omit $M_1$ from the minimum when $l\ge0.22$. In \eqref{eq:Mstar} use $l,Q_+$ in place of $b,Q$, taking the larger entry as specified. Denote the result by $M_+$. All the substitutions increase the respective bounds, including the capacity change in \eqref{eq:M1}. The number for this cell is
+\begin{equation}\label{eq:cell}
+ \left[6uM_+\left[\sum_{j=1,3,\ldots,17}\frac{T_+^j}{j!}
+                         +2\frac{T_+^{19}}{19!}\right]_+\right]_+ .
+\end{equation}
+The inner bracket bounds $\sinh T_+$ since the remaining ratios are less than $1/2$. All other arithmetic is rational without rounding. The largest result in the $1750$ cells is $338246505760737/5000000000000$. This proves \eqref{eq:E} on the full intervals, not just at grid points.
+
+\subsection{Conclusion of the all-frequency proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By \eqref{eq:root} and $t\ge0.8b$ we have $tQ>0.60$, and $tQ>2$ when $b\le0.3$. Cubing \eqref{eq:strip} and using \eqref{eq:E} gives
+\[
+ \delta\ge\frac{0.047^3\,tQ}{24(4.1)^2}e^{-E}
+ \ge\frac{0.047^3}{24(4.1)^2}\min\{2e^{-68},\ 0.60e^{-60}\}>10^{-36} .
+\]
+For the last comparison an upper bound for $e^x$ at $x=60,68$ is $\sum_{j=0}^{209}x^j/j!+2x^{210}/210!$. This contradicts \eqref{eq:contradiction}. Together with \eqref{eq:small} it proves the absolute bound up to perimeter $5000$. From $5000$ to $10\,000$ use $1/400$, and above $10\,000$ use $P/50\,000$, as proved in Section~\ref{sec:long}. Since $10^{-40}P\le10^{-36}$ for $P\le10\,000$, undoing the dilation proves both assertions.
+\end{proof}
+
+\section{The optimal coefficient for thin domains}\label{sec:thin}
+
+Put $\gamma=1/\pi-1/4=2\cstrip$. We first prove the row estimate of He, Jiang, Lin and Wang \cite[Lemma~2.6, exponent $1/2$]{HJLW}; compare the mixed rectangle estimate of Liu and Zhang \cite[Lemma~3.1 and (4.3)]{LZ}. We include an order-statistic proof to make the argument independent of these results.
+
+\begin{lemma}\label{lem:row}
+For $t>0$ and $F_0(x)=\sqrt{1-x^2}$ on $[0,1]$,
+\begin{equation}\label{eq:row}
+ \sum_{0\le j\le t} F_0(j/t)\ge \pi t/4+1-\pi/4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $t\le1$ the zeroth term suffices. Between successive positive integers the left side minus $\pi t/4$ is concave, since $\sqrt{1-j^2/t^2}$ has decreasing derivative for $t>j$. A new term starts at zero, so it remains to check the integers $n>1$. Let $X_j$ be the $j$th smallest of $n-1$ independent uniform points in $[0,1]$. The joint density after sorting is constant on the ordered simplex. The $n$ spacings, including those to the endpoints, therefore have exchangeable joint law, and $\mathbb E X_j=j/n$. Concavity gives
+\[
+ \sum_{j=1}^{n-1} F_0(j/n)\ge\sum_{j=1}^{n-1}\mathbb E F_0(X_j)
+ =(n-1)\int_0^1 F_0(x)\dd x=(n-1)\pi/4 .
+\]
+Adding the zeroth term proves the inequality.
+\end{proof}
+
+For example, on a Neumann rectangle of sides $L,M$ at unit frequency the number of nonnegative longitudinal integers strictly below any positive cutoff $x$ is $\lceil x\rceil\ge x$. Summing with $t=M/\pi$ and then reversing the roles of the sides gives $\delta\ge\gamma\max(L,M)$. At a zero cutoff the row contributes zero on both sides. On a slice with vertical cuts one must instead count positive longitudinal integers, losing at most one per nonempty row.
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin}]
+Use the diameter coordinates of Section~\ref{sec:geometry}. If $H\le\pi$, Lemma~\ref{lem:sines} and $A\le DH$ give $\delta\ge\gamma D-1\ge\cstrip P-2$ by \eqref{eq:diam}. Suppose $H>\pi$. Cut the diameter into $n=\lceil\sqrt{DH}\rceil$ equal intervals of length $l=D/n$. For each corresponding slice we aim for its area divided by $4\pi$ plus $\gamma l$. Impose zero trace only on the artificial vertical sides, so the trial spaces extend by zero and add directly in $H^1(\Omega)$.
+
+On an interval $I$ with maximum width $M\le\pi$, Lemma~\ref{lem:sines} meets the target up to one. On the two end intervals the same lemma meets it up to $1+lH/(4\pi)$ each. On any remaining interior interval $I=[r,r+l]$ set
+\[
+ m=\min_I w>0,\qquad \Delta=M-m,\qquad Q_I=\max(\|f'\|_{L^\infty(I)},\|g'\|_{L^\infty(I)}) .
+\]
+Map $(0,l)\times(0,m)$ onto the slice by $x=r+u$, $y=f(x)+v w(x)/m$. The derivative is lower triangular with diagonal $1,w/m$ and lower left entry $(1-v/m)f'+(v/m)g'$. Its inverse has norm at most $1+Q_I$, and the Jacobian is in $[1,M/m]$. Thus pulling a function to the slice increases its quotient by at most $(1+Q_I)^2 M/m$. Use all products of longitudinal sine and transverse cosine modes with squared frequency strictly below
+\[
+ \rho^2=\frac{m}{M(1+Q_I)^2} .
+\]
+Orthogonality both for the functions and for the energy gives the strict bound on their span. Applying \eqref{eq:row} with $t=m\rho/\pi$ and losing at most $1+H/\pi$ for the row roundings gives dimension at least
+\[
+ \frac{lm\rho^2}{4\pi}+\gamma l\rho-(1+H/\pi) .
+\]
+Indeed the longitudinal cutoff in row $j$ is $(l\rho/\pi)F_0(j/t)$. Since $M-m\rho^2\le2(\Delta+H Q_I)$ and $1-\rho\le\Delta/\pi+Q_I$ for $M>\pi$, the loss beyond rounding is at most
+\[
+ l\big[(\Delta+H Q_I)/(2\pi)+\gamma(\Delta/\pi+Q_I)\big] .
+\]
+
+The total variation of the two graphs gives $\sum_I\Delta\le2H$. Also $\sum_I Q_I\le2H/l$ over interior intervals. To see the latter, for a nondecreasing derivative charge its positive supremum on $I$ to the integral of its positive part on the next interval divided by $l$. Charge the magnitude of its negative infimum to the negative part on the previous interval in the same way. For a nonincreasing derivative reverse the neighbors. Each sign on each neighbor is used at most once for each graph. This proves the sum bound without doubling the variation.
+
+Replacing $\gamma D$ by $\gamma P/2$ costs at most $\gamma H$. The total loss is thus at most
+\[
+ n(1+H/\pi)+\frac{lH}{2\pi}
+ +l\left[\frac{2H+2H^2}{2\pi}+\gamma(2H/\pi+2H)\right]+\gamma H .
+\]
+Using $D\ge H>\pi$, $l\le\sqrt{D/H}$ and $n\le\sqrt{DH}+1$, its ratio to $\sqrt{DH^3}$ is bounded by
+\[
+ (1+1/\pi)\frac2\pi+\frac1{2\pi^2}+\frac{2/\pi+2}{2\pi}
+       +\gamma\left(\frac2{\pi^2}+\frac3\pi\right)<\frac32 .
+\]
+This proves \eqref{eq:thin}. If $H^3=o(D)$ and $P\to\infty$ in scaled units, the loss is $o(P)$ by \eqref{eq:diam}. Equality in the limit follows from \eqref{eq:rectangle}.
+\end{proof}
+
+\appendix
+\section{Analytic details for nonsmooth domains}\label{app:analysis}
+
+We give the elementary reductions used in Section~\ref{sec:phase}. Constants in the qualitative norm estimates here may depend on the fixed domain. None enters the numerical bounds.
+
+\paragraph{Charts and density.}
+At a boundary point take the vertical direction toward the center of an interior disk. The horizontal projection contains a neighborhood of the coordinate of the point. The lower graph there is finite and convex, hence locally Lipschitz by the chord inequalities, while the upper graph stays away from the point. Smaller charts cover the boundary in a finite family; horizontal position and arclength in each are bi-Lipschitz coordinates. Integration by parts for smooth functions follows by integrating in these charts and using a partition of unity. In particular the divergence formula applied to the position vector gives the area formula used in Section~\ref{sec:phase}.
+
+An inward homothety about the center of the disk, of ratio $r<1$, sends the closure a positive distance inside by convexity. Composition with these homotheties converges in $H^j(\Omega)$ for $j=1,2$ as $r\uparrow1$: apply continuity of dilations in $L^2$ to the zero extensions of the function and each derivative, with the corresponding factors $r^{|\alpha|}$. Mollification after contraction gives smooth approximation up to the boundary. For holomorphic inputs the contraction alone suffices.
+
+\paragraph{Trace, extension and compactness.}
+The map $(x,t)\mapsto(x,t+f(x))$ flattening a graph has Jacobian one and bounded derivative and inverse derivative. The chain rule on smooth functions and approximation give the $H^1$ bounds. Even reflection across $t=0$ gives an $H^1$ extension by integrating against tests on each half. Cutoffs, a partition into smaller charts and an interior piece yield extensions supported in a fixed box. Periodize in a larger box. By Parseval the squared $L^2$ norm of the Fourier tail above frequency $M$ is at most $CM^{-2}$ times the squared $H^1$ norm. Finite-dimensional compactness proves the compact embedding in $L^2$; applying it also to first derivatives gives compactness from $H^2$ to $H^1$. Poincaré for mean-zero functions follows by contradiction: a sequence of unit $L^2$ norm and vanishing gradients would converge along a subsequence to a constant of mean zero.
+
+In a chart, for $v$ vanishing near the upper edge,
+\[
+ \int |v(x,0)|^2\dd x\le 2\|v\|_2\|\partial_t v\|_2
+\]
+by the fundamental theorem of calculus. This proves trace continuity into boundary $L^2$ and, by the compactness just shown, compactness of the trace. Traces from the two sides of a whole-plane $H^1$ function agree by smooth approximation. If a trace is zero, integration by parts shows that the zero extension is $H^1$. Contracting its support about an interior point and then mollifying approximates it by compactly supported smooth functions in the domain. This justifies testing a harmonic function of zero trace against itself. Periodic $H^1$ functions of boundary arclength admit $H^1$ liftings by keeping the localized data constant in the flattened vertical direction near the graph and multiplying by cutoffs.
+
+\paragraph{Uniform control of a primitive.}
+For a smooth $v$, average Taylor's formula from $y$ to $x\in\overline\Omega$ over an interior disk of starting points $y$. The constant and linear terms are bounded by $C\|v\|_{H^1}$. In the second-order integral the weight is $(1-t)|x-y|^2$. The $L^2(dy)$ norm of the Hessian at $(1-t)y+tx$ is at most $(1-t)^{-1}\|\nabla^2v\|_2$ by the planar Jacobian. The weight cancels this factor, giving $\|v\|_\infty\le C\|v\|_{H^2}$. Smooth approximation gives continuous representatives on the closure. For smooth holomorphic data the primitive can be integrated along line segments, with path independence by integration around triangles. This and the norm bound justify the normalization of $J$ in Section~\ref{sec:phase}.
+
+\paragraph{Spectrum, interior uniqueness and traces of operators.}
+The operator representing the $L^2$ pairing in the $H^1$ inner product is positive, injective and compact by the compact embedding. Its orthogonal spectral decomposition gives Neumann eigenvalues $\mu=1/\eta-1$ from its eigenvalues $\eta>0$. A trial space of quotients strictly less than $E$ injects by orthogonal projection into the span for $\mu<E$, since a vector in the kernel would have quotient at least $E$. Constants are the full zero eigenspace by connectedness.
+
+A weak Helmholtz solution at $\kappa^2$ becomes harmonic upon multiplication by $e^{\kappa t}$ in an extra real variable. On interior balls its harmonic mollifications reproduce themselves under convolution with any smooth radial averaging kernel of sufficiently small support, by spherical averaging. Passing to the distributional limit gives smoothness. The Poisson integral on a ball has a convergent power series in the interior variable on smaller balls, so the solution is real analytic. This gives the continuation used in Lemma~\ref{lem:kernel} and also interior regularity for weakly holomorphic functions.
+
+For the operator integrals, a rank-one map $v\mapsto\ip{v}{b}a$ has trace norm $\|a\|\|b\|$ and trace $\ip{a}{b}$. Approximation by simple functions justifies integration of the finite sums occurring in the area identity. The bound $|\tr F|\le\|F\|_1$, the ideal inequality $\|AFB\|_1\le\|A\|\|F\|_1\|B\|$ and cyclicity against bounded factors follow from the rank-one formulas by the singular vector expansion. The compact normal operator $V_\kappa-I$ has an orthonormal eigenbasis, so all phase sums used here reduce to diagonal sums.
+
+\section{Finite arithmetic and reproducibility}\label{app:checks}
+
+We specify the remaining finite computations. The bounds on the elementary constants use $3.14159<\pi<3.14160$. For example, $\pi=16\arctan(1/5)-4\arctan(1/239)$ by tangent addition, with the branch fixed by $4\arctan(1/5)<0.8$. Bound the first arctangent by the alternating sums through degrees $11,13$ and the second through degrees $3,5$. Exponential comparisons with negative argument use the reciprocal sums $\mathcal E$ of Section~\ref{sec:grid}; all stated square-root bounds can be checked by squaring.
+
+\paragraph{Trigonometric data.}
+For \eqref{eq:trig}, differentiate $16\sin^j\theta\cos^4\theta$ termwise by the rule
+\[
+ (a,b)\longmapsto a(a-1,b+1)-b(a+1,b-1),
+\]
+where a pair stands for a monomial with those sine and cosine exponents and the outside factors are coefficients. Square the resulting polynomial. For even exponents $a,b$ the full-circle mean of the monomial is
+\[
+ \frac{a!\,b!}{4^{(a+b)/2}(a/2)!\,(b/2)!\,((a+b)/2)!} ,
+\]
+by integration by parts, and restriction to the indicated half circle supplies a factor $1/2$. For supremum bounds put $x=\sin^2\theta$. For each squared polynomial $\sum c_{ab} x^a(1-x)^b$ use the following finite comparison at $N=12\,000$:
+\[
+ \sum_{a,b} c_{ab}\frac{\binom ia\binom{N-i}b}{\binom N{a+b}\binom{a+b}a}\le B^2
+ \quad(0\le i\le N),
+\]
+with $B=2.60,1.47,3.73$ for $p',q,q'$ respectively and out-of-range binomials zero. These are exactly the Bernstein coefficients, by inserting $(x+1-x)^{N-a-b}$. The basis is nonnegative with sum one. For $p$ use $|\sin(2\theta)|\le1$ directly.
+
+\paragraph{Normal chord polynomial.}
+For \eqref{eq:chordpoly} form $b_0=1$ and, for $0\le r<80$,
+\[
+ b_{r+1}=\frac{-4(9+2r)b_r}{500^2(2r+1)(2r+2)(18+2r)} .
+\]
+Take $d$ the least common multiple of the denominators. For each integer $500\le j\le10\,000$ set $a=0$ and for $r=80,79,\ldots,0$ replace $a\leftarrow j^2a+db_r$. The maximum final integer satisfies $1000\max a<593d$. The derivative estimate in Lemma~\ref{lem:signal} supplies the bound between these points.
+
+\paragraph{Verification files.}
+The calculations above and in Section~\ref{sec:grid} involve only integers and rational numbers. The following independent programs in \texttt{verify/} require only the Python standard library, with assertions enabled.
+\begin{itemize}
+\item \texttt{verify\_exact.py} checks the trigonometric and chord bounds, the geometric inequalities in both perimeter ranges, and the slicing and inversion constants. It also includes supplementary special-case checks and low-order trace identities.
+\item \texttt{verify\_identities.py} checks the reflected sequence, its forcing and norms, the end test, both tent integrals and the quadratic inversion by rational polynomial arithmetic.
+\item \texttt{verify\_window.py} checks the strip constants, the integrated kernel, the $1750$ closed cells of \eqref{eq:cell} and the final strict comparison.
+\item \texttt{certify\_polygon.py} provides supplementary examples of individual lower bounds on $\|I-V_\kappa\|$. They are not used to infer a uniform estimate.
+\end{itemize}
+For the last program, scale the polygon by $\kappa$ and divide its edges into steps of length at most one. In coordinates $q_0=\sqrt2 v_0$, $q_j=v_j$ for $j\ge1$, the squared norm is $|q_0|^2/2+\sum_{j\ge1}|q_j|^2$. The generator for a step $z$ is $-i(z q_{j+1}+\bar z q_{j-1})/2$, omitting negative indices and doubling row zero. Its norm in this metric is at most one by rotation. Start with one coordinate $j$ equal to one and allow the support to grow at every Taylor step of degree $m$. For $n$ steps, rounding both real components to the nearest multiple of $2^{-b}$ after each step gives total error at most
+\[
+ n\left(\frac{2}{(m+1)!}+(1+\lfloor\sqrt{j+1+nm}\rfloor)2^{-b}\right)
+\]
+when this number is below one. Indeed all rounded inputs then have norm below two by induction. The integral Taylor remainder uses unitarity, and rounding affects at most $j+1+nm$ coordinates. Exact subsequent transports preserve errors. Subtracting the allowance from the displacement rounded down gives a lower bound for the operator norm because the starting vector has norm at most one. These examples require no artificial boundary at a high Fourier index.
+
+\hyphenpenalty=10000
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Filonov}
+N. Filonov, On the Pólya conjecture for the Neumann problem in planar convex domains, \emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 537--544. \doi{10.1002/cpa.22231}.
+
+\bibitem{FLPS}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, Pólya's conjecture for Euclidean balls, \emph{Invent. Math.} \textbf{234} (2023), 129--169. \doi{10.1007/s00222-023-01198-1}.
+
+\bibitem{FLPSnew}
+N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, Pólya's conjecture for higher-dimensional Neumann balls, preprint (2026), \arxiv{2607.29305}.
+
+\bibitem{FLtwo}
+R. L. Frank and S. Larson, Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains, \emph{Invent. Math.} \textbf{241} (2025), 999--1079. \doi{10.1007/s00222-025-01352-x}.
+
+\bibitem{FL}
+R. L. Frank and S. Larson, Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains, \emph{Comm. Pure Appl. Math.} \textbf{79} (2026), 762--822. \doi{10.1002/cpa.70019}.
+
+\bibitem{HJLW}
+X. He, R. Jiang, F. Lin and Z. Wang, New qualitative and quantitative estimates for Neumann eigenvalues toward Pólya's conjecture, preprint (2026), \arxiv{2610.19455}.
+
+\bibitem{Kroger}
+P. Kröger, Upper bounds for the Neumann eigenvalues on a bounded domain in Euclidean space, \emph{J. Funct. Anal.} \textbf{106} (1992), 353--357. \doi{10.1016/0022-1236(92)90052-K}.
+
+\bibitem{Li}
+Y. Li, Pólya's conjecture for the Neumann eigenvalues on Euclidean balls, preprint (2026), \arxiv{2607.25958}.
+
+\bibitem{LZ}
+K. Liu and L. Zhang, Pólya inequalities on thin planar networks, preprint (2026), \arxiv{2611.19186}.
+
+\bibitem{P54}
+G. Pólya, \emph{Mathematics and Plausible Reasoning}, Vols. I--II, Princeton University Press, Princeton, NJ, 1954.
+
+\bibitem{P61}
+G. Pólya, On the eigenvalues of vibrating membranes, \emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433. \doi{10.1112/plms/s3-11.1.419}.
+
+\bibitem{TW}
+Q. Tang and Z. Wang, Strict Neumann Pólya inequality for simply connected planar Lipschitz domains, preprint (2026), \arxiv{2612.14211}.
+
+\bibitem{WP}
+P. Wu and Q. Peng, A uniform boundary surplus for the Neumann counting function on convex bodies and strict Pólya inequalities, preprint, Zenodo (2026). Concept DOI: \href{https://doi.org/10.5281/zenodo.25329143}{10.5281/zenodo.25329143}.
+
+\end{thebibliography}
+\end{document}

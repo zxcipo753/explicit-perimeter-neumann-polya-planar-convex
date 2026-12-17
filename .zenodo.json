@@ -1,0 +1,31 @@
+{
+  "title": "An Explicit Perimeter Term in the Neumann Pólya Inequality for Planar Convex Domains",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-18",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every bounded open planar convex domain &Omega; &sub; R<sup>2</sup> of area A and perimeter P, we establish an explicit, shape-uniform, all-frequency perimeter surplus in the Neumann Laplacian counting function: N<sub>N</sub><sup>&lt;</sup>(&lambda;) &ge; A&lambda;/(4&pi;) + max{10<sup>&minus;36</sup>, 10<sup>&minus;40</sup> P&radic;&lambda;} for all &lambda; &gt; 0, with no unevaluated compactness constant and no aspect-ratio restriction. In the high-frequency regime P&radic;&lambda; &ge; 50000 we obtain the sharper explicit bound N<sub>N</sub><sup>&lt;</sup>(&lambda;) &ge; A&lambda;/(4&pi;) + P&radic;&lambda;/10000. We deduce explicit strict Neumann P&oacute;lya eigenvalue inequalities at every positive index (with multiplicity), and prove by a thin-rectangle analysis that the uniform normalized surplus cannot exceed 1/(2&pi;) &minus; 1/8 &approx; 0.034155 &lt; 1/(4&pi;), ruling out the full uniform Weyl boundary coefficient and showing that a cap is necessary in eigenvalue strengthenings. All proofs are self-contained and accompanied by standard-library exact-arithmetic verification scripts.</p>",
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "Neumann Laplacian",
+    "Pólya conjecture",
+    "planar convex domains",
+    "perimeter surplus",
+    "Weyl law",
+    "spectral geometry"
+  ]
+}
